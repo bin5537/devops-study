@@ -5,6 +5,11 @@ name: gitops-verify (13주차 · ArgoCD GitOps)
 # ※ main 에 project/ 가 올라온 뒤 수동 실행(Run workflow).
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'project/guestbook/k8s/**'
+      - 'project/argocd-application.yaml'
+      - '.github/workflows/gitops-verify.yml'
 
 jobs:
   gitops:
