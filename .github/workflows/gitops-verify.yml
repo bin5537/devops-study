@@ -42,7 +42,9 @@ jobs:
 
       - name: Application 등록 — "이 Git 을 이 클러스터에 맞추시오"
         run: |
-          kubectl apply -f project/argocd-application.yaml
+          # 최종 파일의 targetRevision 은 main — 이 검증 런에서는 현재 브랜치를 보도록만 치환
+          sed "s#targetRevision: main#targetRevision: ${{ github.ref_name }}#" \
+            project/argocd-application.yaml | kubectl apply -f -
           echo "--- 동기화(Synced) + 상태(Healthy) 될 때까지 관찰 ---"
           for i in $(seq 1 60); do
             SYNC=$(kubectl get app guestbook -n argocd -o jsonpath='{.status.sync.status}' 2>/dev/null || true)
