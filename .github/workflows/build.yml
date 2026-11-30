@@ -74,3 +74,4 @@ jobs:
           push: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
           tags: ${{ steps.meta.outputs.tags }}
           platforms: linux/amd64
+          provenance: false   # GHCR 첫 푸시 때 attestation 이 read_package 거부를 유발 → 끔
