@@ -18,7 +18,7 @@ jobs:
 
       - name: 방명록 이미지 빌드
         run: |
-          docker build -t ghcr.io/bin5537/guestbook:latest project/guestbook
+          docker build -t ghcr.io/bin5537/devops-study/guestbook:latest project/guestbook
 
       - name: kind 설치 & 클러스터 생성
         run: |
@@ -32,7 +32,7 @@ jobs:
           kubectl get pods -n kube-system
 
       - name: 이미지를 노드에 적재
-        run: kind load docker-image ghcr.io/bin5537/guestbook:latest --name ci
+        run: kind load docker-image ghcr.io/bin5537/devops-study/guestbook:latest --name ci
 
       - name: 1-1. ConfigMap / Secret 적용
         run: |

@@ -62,7 +62,7 @@ test_add_and_read (test_app.GuestbookTest.test_add_and_read) ... ok
 test_health      (test_app.GuestbookTest.test_health)      ... ok
 Ran 2 tests in 0.083s
 OK
-→ 검사·테스트 통과 → docker buildx build → ghcr.io/bin5537/guestbook 게시
+→ 검사·테스트 통과 → docker buildx build → ghcr.io/bin5537/devops-study/guestbook 게시
 ```
 
 ### (B) 쿠버네티스 배포 · 설정 · 상태점검 · 자가치유 · 11주차
