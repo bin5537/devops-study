@@ -1,0 +1,76 @@
+name: gitops-verify (13주차 · ArgoCD GitOps)
+
+# kind 클러스터에 ArgoCD 를 설치하고, 이 저장소(main, project/guestbook/k8s)를
+# 지켜보며 클러스터를 Git 의 상태에 맞추게 한다. 손으로 바꾸면(selfHeal) 되돌리는 것까지 실제로 확인.
+# ※ main 에 project/ 가 올라온 뒤 수동 실행(Run workflow).
+on:
+  workflow_dispatch:
+
+jobs:
+  gitops:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 소스 코드 가져오기
+        uses: actions/checkout@v4
+
+      - name: 방명록 이미지 빌드 & kind 클러스터
+        run: |
+          docker build -t ghcr.io/bin5537/guestbook:latest project/guestbook
+          KIND_VERSION=v0.24.0
+          curl -sSLo ./kind https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64
+          chmod +x ./kind && sudo mv ./kind /usr/local/bin/kind
+          kind create cluster --name ci --wait 120s
+          kind load docker-image ghcr.io/bin5537/guestbook:latest --name ci
+
+      - name: ArgoCD 설치 (stable)
+        run: |
+          kubectl create namespace argocd
+          kubectl apply -n argocd --server-side --force-conflicts \
+            -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+          echo "--- ArgoCD Pod 들이 전부 Ready 될 때까지 대기 (1~3분) ---"
+          kubectl wait --for=condition=Ready pods --all -n argocd --timeout=360s
+          kubectl get pods -n argocd
+
+      - name: 저장소 접근 자격 등록 (비공개여도 읽도록)
+        run: |
+          kubectl -n argocd create secret generic repo-devops-study \
+            --from-literal=type=git \
+            --from-literal=url=https://github.com/bin5537/devops-study.git \
+            --from-literal=username=bin5537 \
+            --from-literal=password="${{ secrets.GITHUB_TOKEN }}"
+          kubectl -n argocd label secret repo-devops-study argocd.argoproj.io/secret-type=repository
+
+      - name: Application 등록 — "이 Git 을 이 클러스터에 맞추시오"
+        run: |
+          kubectl apply -f project/argocd-application.yaml
+          echo "--- 동기화(Synced) + 상태(Healthy) 될 때까지 관찰 ---"
+          for i in $(seq 1 60); do
+            SYNC=$(kubectl get app guestbook -n argocd -o jsonpath='{.status.sync.status}' 2>/dev/null || true)
+            HEALTH=$(kubectl get app guestbook -n argocd -o jsonpath='{.status.health.status}' 2>/dev/null || true)
+            echo "t=$((i*5))s  sync=${SYNC:-?}  health=${HEALTH:-?}"
+            if [ "$SYNC" = "Synced" ] && [ "$HEALTH" = "Healthy" ]; then break; fi
+            kubectl annotate app guestbook -n argocd argocd.argoproj.io/refresh=normal --overwrite >/dev/null 2>&1 || true
+            sleep 5
+          done
+          echo "=== Application 상태 ==="
+          kubectl get application -n argocd
+          echo "=== ArgoCD 가 Git 만 보고 직접 만든 리소스들 ==="
+          kubectl get deploy,svc,cm,secret,pods
+
+      - name: selfHeal — 손으로 바꾸면 Git 의 상태로 되돌린다
+        run: |
+          echo "=== 지금 replicas (Git 선언값 = 2) ==="
+          kubectl get deploy guestbook -o jsonpath='{.spec.replicas}'; echo
+          echo ">>> 손으로 5개로 스케일 (드리프트 유발)"
+          kubectl scale deployment guestbook --replicas=5
+          kubectl get pods -l app=guestbook --no-headers | wc -l | xargs echo "직후 Pod 개수:"
+          echo ">>> ArgoCD 에 즉시 재점검 요청"
+          kubectl annotate app guestbook -n argocd argocd.argoproj.io/refresh=hard --overwrite
+          for i in $(seq 1 40); do
+            N=$(kubectl get deploy guestbook -o jsonpath='{.spec.replicas}')
+            echo "t=$((i*3))s  spec.replicas=$N"
+            if [ "$N" = "2" ]; then echo ">>> ArgoCD selfHeal 이 Git 값(2)으로 되돌림"; break; fi
+            sleep 3
+          done
+          kubectl get pods -l app=guestbook
+          kubectl get application -n argocd

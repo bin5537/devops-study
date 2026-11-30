@@ -1,0 +1,107 @@
+name: k8s-verify (11주차 · 쿠버네티스 배포와 자가치유)
+
+# 클라우드 러너 안에 kind(도커 안의 쿠버네티스)로 1노드 클러스터를 띄우고
+# ConfigMap/Secret/Probe/자가치유/스케일을 실제로 실행해 로그로 남긴다.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'project/guestbook/**'
+      - '.github/workflows/k8s-verify.yml'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 소스 코드 가져오기
+        uses: actions/checkout@v4
+
+      - name: 방명록 이미지 빌드
+        run: |
+          docker build -t ghcr.io/bin5537/guestbook:latest project/guestbook
+
+      - name: kind 설치 & 클러스터 생성
+        run: |
+          KIND_VERSION=v0.24.0
+          curl -sSLo ./kind https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64
+          chmod +x ./kind && sudo mv ./kind /usr/local/bin/kind
+          kind create cluster --name ci --wait 120s
+          echo "--- kubectl get nodes ---"
+          kubectl get nodes -o wide
+          echo "--- 쿠버네티스 자신도 Pod 로 돈다 (kube-system) ---"
+          kubectl get pods -n kube-system
+
+      - name: 이미지를 노드에 적재
+        run: kind load docker-image ghcr.io/bin5537/guestbook:latest --name ci
+
+      - name: 1-1. ConfigMap / Secret 적용
+        run: |
+          kubectl apply -f project/guestbook/k8s/configmap.yaml
+          kubectl apply -f project/guestbook/k8s/secret.yaml
+          echo "--- kubectl get cm,secret ---"
+          kubectl get cm guestbook-config
+          kubectl get secret guestbook-secret
+
+      - name: 1-1. Secret 까보기 — "암호화가 아니라 인코딩"
+        run: |
+          echo "--- Secret 의 data 는 base64 (암호 아님) ---"
+          kubectl get secret guestbook-secret -o jsonpath='{.data.REDIS_PASSWORD}'; echo
+          echo "--- base64 -d 로 되돌리면 평문이 그대로 ---"
+          kubectl get secret guestbook-secret -o jsonpath='{.data.REDIS_PASSWORD}' | base64 -d; echo
+
+      - name: 1-2. Redis 배포 (먼저 띄워서 준비될 때까지 대기)
+        run: |
+          kubectl apply -f project/guestbook/k8s/redis.yaml
+          kubectl rollout status deployment/redis --timeout=120s
+          kubectl get pods,svc -l app=redis
+
+      - name: 1-3. 방명록 Deployment + Service 적용
+        run: |
+          kubectl apply -f project/guestbook/k8s/deployment.yaml
+          kubectl apply -f project/guestbook/k8s/service.yaml
+          kubectl rollout status deployment/guestbook --timeout=120s
+          echo "--- Pod 2개가 Running/Ready ---"
+          kubectl get pods -l app=guestbook -o wide
+          echo "--- 로그에서 Redis 연결 확인 (ConfigMap/Secret 주입이 실제로 먹혔다는 증거) ---"
+          kubectl logs -l app=guestbook --tail=20 | grep -E "Redis|방명록" || true
+
+      - name: 2. 상태 점검 — liveness / readiness 프로브
+        run: |
+          POD=$(kubectl get pods -l app=guestbook -o jsonpath='{.items[0].metadata.name}')
+          echo "대상 Pod: $POD"
+          echo "--- Liveness ---"
+          kubectl describe pod "$POD" | grep -A2 "Liveness"
+          echo "--- Readiness ---"
+          kubectl describe pod "$POD" | grep -A2 "Readiness"
+
+      - name: 3. 자가치유 — Pod 를 지우면 새 Pod 가 태어난다
+        run: |
+          echo "=== 지우기 전 ==="
+          kubectl get pods -l app=guestbook
+          VICTIM=$(kubectl get pods -l app=guestbook -o jsonpath='{.items[0].metadata.name}')
+          echo ">>> 삭제 대상: $VICTIM"
+          START=$(date +%s)
+          kubectl delete pod "$VICTIM" --wait=false
+          echo "=== 삭제 직후부터 관찰 (ReplicaSet 컨트롤러가 곧장 새 Pod 생성) ==="
+          for i in $(seq 1 20); do
+            echo "--- t=$(( $(date +%s) - START ))s ---"
+            kubectl get pods -l app=guestbook --no-headers
+            READY=$(kubectl get pods -l app=guestbook --no-headers | grep -v "$VICTIM" | grep -c "1/1 *Running" || true)
+            if [ "$READY" -ge 2 ]; then
+              echo ">>> 약 $(( $(date +%s) - START ))초 만에 교체 Pod 까지 Ready 2/2 복구"
+              break
+            fi
+            sleep 1
+          done
+          kubectl wait --for=condition=Ready pod -l app=guestbook --timeout=60s
+          echo "=== 최종 — 이름이 다른 새 Pod 로 2개 유지 ==="
+          kubectl get pods -l app=guestbook
+
+      - name: 4. 스케일 — 선언한 개수에 맞춰 늘고 준다
+        run: |
+          kubectl scale deployment guestbook --replicas=5
+          kubectl rollout status deployment/guestbook --timeout=120s
+          kubectl get pods -l app=guestbook --no-headers | wc -l | xargs echo "현재 Pod 개수:"
+          kubectl scale deployment guestbook --replicas=2
+          sleep 4
+          kubectl get deploy,rs,pods -l app=guestbook

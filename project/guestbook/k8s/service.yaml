@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: guestbook
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  # 여러 Pod 앞에서 요청을 나눠 주는 하나의 고정 진입점.
+  # Pod 가 죽고 새로 떠서 IP 가 바뀌어도 이 Service 주소는 그대로다.
+  type: ClusterIP
+  selector:
+    app: guestbook
+  ports:
+    - port: 80
+      targetPort: 5000
