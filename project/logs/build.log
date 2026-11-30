@@ -1,0 +1,1723 @@
+Current runner version: '2.338.2'
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {704f1d50-7e23-4039-b218-310ef0975be5}
+Region: eastus
+Cloud: Azure
+Ubuntu
+26.04.1
+LTS
+Image: ubuntu-26.04
+Version: 20261122.9.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Contents: read
+Metadata: read
+Packages: write
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+Download action repository 'docker/setup-qemu-action@v3' (SHA:c7c53464625b32c7a7e944ae62b3e17d2b600130)
+Download action repository 'docker/setup-buildx-action@v3' (SHA:8d2750c68a42422c14e847fe6c8ac0403b4cbd6f)
+Download action repository 'docker/login-action@v3' (SHA:c94ce9fb468520275223c153574b00df6fe4bcc9)
+Download action repository 'docker/metadata-action@v5' (SHA:c299e40c65443455700f0fdfc63efafe5b349051)
+Download action repository 'docker/build-push-action@v6' (SHA:10e90e3645eae34f1e60eeb005ba3a3d33f178e8)
+Complete job name: build
+with:
+  repository: bin5537/devops-study
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: bin5537/guestbook
+Syncing repository: bin5537/devops-study
+Working directory is '/home/runner/work/devops-study/devops-study'
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/4ea13329-f1b0-4166-9193-fd0c1f87b959' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/devops-study/devops-study
+Deleting the contents of '/home/runner/work/devops-study/devops-study'
+[command]/usr/bin/git init /home/runner/work/devops-study/devops-study
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/devops-study/devops-study/.git/
+[command]/usr/bin/git remote add origin https://github.com/bin5537/devops-study
+[command]/usr/bin/git config --local gc.auto 0
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0cf6c53af5ac38a1a8cd9794ea2e274d2dd1a8a4:refs/remotes/pull/3/merge
+From https://github.com/bin5537/devops-study
+ * [new ref]         0cf6c53af5ac38a1a8cd9794ea2e274d2dd1a8a4 -> pull/3/merge
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+[command]/usr/bin/git checkout --progress --force refs/remotes/pull/3/merge
+Note: switching to 'refs/remotes/pull/3/merge'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 0cf6c53 Merge 4fd8f7c84202beb482e7d95f3beb99b81c15cf6d into 1d7acf322cab6863e17e381504d776bc349b6ea2
+[command]/usr/bin/git log -1 --format=%H
+0cf6c53af5ac38a1a8cd9794ea2e274d2dd1a8a4
+with:
+  python-version: 3.12
+  check-latest: false
+  token: ***
+  update-environment: true
+  allow-prereleases: false
+  freethreaded: false
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: bin5537/guestbook
+(node:2415) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Successfully set up CPython (3.12.16)
+^[[36;1mpip install ruff^[[0m
+^[[36;1mruff check . --select=E9,F^[[0m
+shell: /usr/bin/bash -e {0}
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: bin5537/guestbook
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Collecting ruff
+  Downloading ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+Downloading ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.6/10.6 MB 186.6 MB/s  0:00:00
+Installing collected packages: ruff
+Successfully installed ruff-0.17.6
+All checks passed!
+^[[36;1mpython -m pip install -r requirements.txt^[[0m
+^[[36;1mpython -m unittest discover -s tests -v^[[0m
+shell: /usr/bin/bash -e {0}
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: bin5537/guestbook
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  REDIS_HOST: 
+Collecting Flask==3.0.3 (from -r requirements.txt (line 1))
+  Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting redis==5.0.7 (from -r requirements.txt (line 2))
+  Downloading redis-5.0.7-py3-none-any.whl.metadata (9.3 kB)
+Collecting Werkzeug>=3.0.0 (from Flask==3.0.3->-r requirements.txt (line 1))
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting Jinja2>=3.1.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting itsdangerous>=2.1.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting click>=8.1.3 (from Flask==3.0.3->-r requirements.txt (line 1))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting blinker>=1.6.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1))
+  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+Downloading redis-5.0.7-py3-none-any.whl (252 kB)
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Installing collected packages: redis, MarkupSafe, itsdangerous, click, blinker, Werkzeug, Jinja2, Flask
+
+Successfully installed Flask-3.0.3 Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 itsdangerous-2.2.0 redis-5.0.7
+[INFO] REDIS_HOST 없음 → 메모리 모드로 동작합니다.
+test_add_and_read (test_app.GuestbookTest.test_add_and_read) ... ok
+test_health (test_app.GuestbookTest.test_health) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.083s
+
+OK
+with:
+  image: docker.io/tonistiigi/binfmt:latest
+  platforms: all
+  cache-image: true
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: bin5537/guestbook
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+(node:2485) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[command]/usr/bin/docker version
+Client: Docker Engine - Community
+ Version:           29.4.2
+ API version:       1.54
+ Go version:        go1.26.2
+ Git commit:        055a478
+ Built:             Fri May  1 10:24:04 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.4.2
+  API version:      1.54 (minimum version 1.40)
+  Go version:       go1.26.2
+  Git commit:       d329809
+  Built:            Fri May  1 10:24:04 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+[command]/usr/bin/docker info
+Client: Docker Engine - Community
+ Version:    29.4.2
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.39.1
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.1.3
+    Path:     /usr/libexec/docker/cli-plugins/docker-compose
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 6
+ Server Version: 29.4.2
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc version: v1.5.3-0-g46365c62
+ init version: de40ad0
+ Security Options:
+  apparmor
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 7.0.0-1020-azure
+ Operating System: Ubuntu 26.04.1 LTS
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 4
+ Total Memory: 15.61GiB
+ Name: runnervm3lb7s
+ ID: a6d3115e-9d26-40a8-b55a-6b18da56de28
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Username: githubactions
+ Experimental: false
+ Insecure Registries:
+  127.0.0.0/8
+  ::1/128
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+
+[command]/usr/bin/docker pull docker.io/tonistiigi/binfmt:latest
+latest: Pulling from tonistiigi/binfmt
+56685a25fbf3: Pulling fs layer
+0c46aa6e9c41: Pulling fs layer
+0c46aa6e9c41: Download complete
+44136fa355b3: Already exists
+56685a25fbf3: Download complete
+76bf583f0cc9: Download complete
+c9e92217fbff: Download complete
+44136fa355b3: Already exists
+0c46aa6e9c41: Pull complete
+0c46aa6e9c41: Pull complete
+56685a25fbf3: Pull complete
+Digest: sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0
+Status: Downloaded newer image for tonistiigi/binfmt:latest
+docker.io/tonistiigi/binfmt:latest
+[command]/usr/bin/docker save -o /home/runner/work/_temp/docker-actions-toolkit-VrqsG5/749e64100d3fa0c09bdbc8a02e4fb9cb3ee64266f7f661c98371040689abacb3.tar docker.io/tonistiigi/binfmt:latest
+Copying /home/runner/work/_temp/docker-actions-toolkit-VrqsG5/749e64100d3fa0c09bdbc8a02e4fb9cb3ee64266f7f661c98371040689abacb3.tar to /home/runner/.docker/.cache/images/docker.io--tonistiigi--binfmt/latest/linux-x64/image.tar
+Image cached to /home/runner/.docker/.cache/images/docker.io--tonistiigi--binfmt/latest/linux-x64/image.tar
+[command]/usr/bin/docker image inspect docker.io/tonistiigi/binfmt:latest
+[
+    {
+        "Id": "sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0",
+        "RepoTags": [
+            "tonistiigi/binfmt:latest"
+        ],
+        "RepoDigests": [
+            "tonistiigi/binfmt@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-06-05T19:12:02.167333037Z",
+        "Config": {
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "QEMU_PRESERVE_ARGV0=1"
+            ],
+            "Entrypoint": [
+                "/usr/bin/binfmt"
+            ],
+            "Volumes": {
+                "/tmp": {}
+            },
+            "WorkingDir": "/"
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 32692820,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:c747b796d990a647df062f87e24f1ef5e4a90a312cd9c4ae8b7d09667d57befb",
+                "sha256:6d831b0f477d9df7afe18e5a65c97e8084fef8fe10c2930b65f728ab68d0bb5b"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-11-30T17:41:41.523370463Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0",
+            "size": 6774
+        },
+        "Identity": {
+            "Signature": [
+                {
+                    "Name": "Docker GitHub Builder (tonistiigi/binfmt@master)",
+                    "Timestamps": [
+                        {
+                            "Type": "Tlog",
+                            "URI": "https://rekor.sigstore.dev",
+                            "Timestamp": "2026-06-08T09:31:17Z"
+                        },
+                        {
+                            "Type": "TimestampAuthority",
+                            "URI": "https://timestamp.sigstore.dev/api/v1/timestamp",
+                            "Timestamp": "2026-06-08T09:31:17Z"
+                        }
+                    ],
+                    "Signer": {
+                        "CertificateIssuer": "CN=sigstore-intermediate,O=sigstore.dev",
+                        "SubjectAlternativeName": "https://github.com/docker/github-builder/.github/workflows/bake.yml@70ac3fc303efa83d2b94905e6ab78bb83cbdc2ae",
+                        "Issuer": "https://token.actions.githubusercontent.com",
+                        "BuildSignerURI": "https://github.com/docker/github-builder/.github/workflows/bake.yml@70ac3fc303efa83d2b94905e6ab78bb83cbdc2ae",
+                        "BuildSignerDigest": "70ac3fc303efa83d2b94905e6ab78bb83cbdc2ae",
+                        "RunnerEnvironment": "github-hosted",
+                        "SourceRepositoryURI": "https://github.com/tonistiigi/binfmt",
+                        "SourceRepositoryDigest": "e29e7d72c9672c8c8bf846655ab149b50e1a62bd",
+                        "SourceRepositoryRef": "refs/heads/master",
+                        "SourceRepositoryIdentifier": "243668393",
+                        "SourceRepositoryOwnerURI": "https://github.com/tonistiigi",
+                        "SourceRepositoryOwnerIdentifier": "585223",
+                        "BuildConfigURI": "https://github.com/tonistiigi/binfmt/.github/workflows/release.yml@refs/heads/master",
+                        "BuildConfigDigest": "e29e7d72c9672c8c8bf846655ab149b50e1a62bd",
+                        "BuildTrigger": "workflow_dispatch",
+                        "RunInvocationURI": "https://github.com/tonistiigi/binfmt/actions/runs/27128419115/attempts/1",
+                        "SourceRepositoryVisibilityAtSigning": "public"
+                    },
+                    "SignatureType": "bundle-v0.3"
+                }
+            ],
+            "Pull": [
+                {
+                    "Repository": "docker.io/tonistiigi/binfmt"
+                }
+            ]
+        }
+    }
+]
+[command]/usr/bin/docker run --rm --privileged docker.io/tonistiigi/binfmt:latest --version
+binfmt/e29e7d7 qemu/v10.2.3 go/1.26.4
+[command]/usr/bin/docker run --rm --privileged docker.io/tonistiigi/binfmt:latest --install all
+installing: riscv64 OK
+installing: mips64le OK
+installing: mips64 OK
+installing: arm64 OK
+installing: arm OK
+installing: s390x OK
+installing: loong64 OK
+installing: ppc64le OK
+{
+  "supported": [
+    "linux/amd64",
+    "linux/amd64/v2",
+    "linux/amd64/v3",
+    "linux/arm64",
+    "linux/riscv64",
+    "linux/ppc64le",
+    "linux/s390x",
+    "linux/386",
+    "linux/mips64le",
+    "linux/mips64",
+    "linux/loong64",
+    "linux/arm/v7",
+    "linux/arm/v6"
+  ],
+  "emulators": [
+    "llvm-20-runtime.binfmt",
+    "llvm-21-runtime.binfmt",
+    "llvm-22-runtime.binfmt",
+    "python3.14",
+    "qemu-aarch64",
+    "qemu-arm",
+    "qemu-loongarch64",
+    "qemu-mips64",
+    "qemu-mips64el",
+    "qemu-ppc64le",
+    "qemu-riscv64",
+    "qemu-s390x"
+  ]
+}
+linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/arm64,linux/riscv64,linux/ppc64le,linux/s390x,linux/386,linux/mips64le,linux/mips64,linux/loong64,linux/arm/v7,linux/arm/v6
+with:
+  driver: docker-container
+  use: true
+  keep-state: false
+  cache-binary: true
+  cleanup: true
+  install: false
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: bin5537/guestbook
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+(node:2947) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[command]/usr/bin/docker version
+Client: Docker Engine - Community
+ Version:           29.4.2
+ API version:       1.54
+ Go version:        go1.26.2
+ Git commit:        055a478
+ Built:             Fri May  1 10:24:04 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.4.2
+  API version:      1.54 (minimum version 1.40)
+  Go version:       go1.26.2
+  Git commit:       d329809
+  Built:            Fri May  1 10:24:04 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+[command]/usr/bin/docker info
+Client: Docker Engine - Community
+ Version:    29.4.2
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.39.1
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.1.3
+    Path:     /usr/libexec/docker/cli-plugins/docker-compose
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 7
+ Server Version: 29.4.2
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc version: v1.5.3-0-g46365c62
+ init version: de40ad0
+ Security Options:
+  apparmor
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 7.0.0-1020-azure
+ Operating System: Ubuntu 26.04.1 LTS
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 4
+ Total Memory: 15.61GiB
+ Name: runnervm3lb7s
+ ID: a6d3115e-9d26-40a8-b55a-6b18da56de28
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Username: githubactions
+ Experimental: false
+ Insecure Registries:
+  127.0.0.0/8
+  ::1/128
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+
+[command]/usr/bin/docker buildx version
+github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+[
+  {
+    "Name": "default",
+    "Metadata": {},
+    "Endpoints": {
+      "docker": {
+        "Host": "unix:///var/run/docker.sock",
+        "SkipTLSVerify": false
+      }
+    },
+    "TLSMaterial": {},
+    "Storage": {
+      "MetadataPath": "<IN MEMORY>",
+      "TLSPath": "<IN MEMORY>"
+    }
+  }
+]
+[command]/usr/bin/docker buildx create --name builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a --driver docker-container --buildkitd-flags --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host --use
+builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a
+[command]/usr/bin/docker buildx inspect --bootstrap --builder builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a
+#1 [internal] booting buildkit
+#1 pulling image moby/buildkit:buildx-stable-1
+#1 pulling image moby/buildkit:buildx-stable-1 1.7s done
+#1 creating container buildx_buildkit_builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a0
+#1 creating container buildx_buildkit_builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a0 0.9s done
+#1 DONE 2.6s
+Name:          builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a
+Driver:        docker-container
+Last Activity: 2026-11-30 17:41:44 +0000 UTC
+
+Nodes:
+Name:                  builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a0
+Endpoint:              unix:///var/run/docker.sock
+Status:                running
+BuildKit daemon flags: --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host
+BuildKit version:      v0.35.1
+Platforms:             linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/arm64, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/mips64le, linux/mips64, linux/loong64, linux/arm/v7, linux/arm/v6
+Labels:
+ org.mobyproject.buildkit.worker.executor:         oci
+ org.mobyproject.buildkit.worker.hostname:         7cfa9c27564b
+ org.mobyproject.buildkit.worker.network:          host
+ org.mobyproject.buildkit.worker.oci.process-mode: sandbox
+ org.mobyproject.buildkit.worker.selinux.enabled:  false
+ org.mobyproject.buildkit.worker.snapshotter:      overlayfs
+GC Policy rule#0:
+ All:            false
+ Filters:        type==source.local type==exec.cachemount type==source.git.checkout
+ Keep Duration:  48h0m0s
+ Max Used Space: 488.3MiB
+GC Policy rule#1:
+ All:            false
+ Keep Duration:  1440h0m0s
+ Reserved Space: 9.313GiB
+ Max Used Space: 93.13GiB
+ Min Free Space: 27.01GiB
+GC Policy rule#2:
+ All:            false
+ Reserved Space: 9.313GiB
+ Max Used Space: 93.13GiB
+ Min Free Space: 27.01GiB
+GC Policy rule#3:
+ All:            true
+ Reserved Space: 9.313GiB
+ Max Used Space: 93.13GiB
+ Min Free Space: 27.01GiB
+{
+  "nodes": [
+    {
+      "name": "builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a0",
+      "endpoint": "unix:///var/run/docker.sock",
+      "status": "running",
+      "buildkitd-flags": "--allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host",
+      "buildkit": "v0.35.1",
+      "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/arm64,linux/riscv64,linux/ppc64le,linux/s390x,linux/386,linux/mips64le,linux/mips64,linux/loong64,linux/arm/v7,linux/arm/v6",
+      "features": {
+        "Automatically load images to the Docker Engine image store": true,
+        "Cache export": true,
+        "Direct push": true,
+        "Docker exporter": true,
+        "Multi-platform build": true,
+        "OCI exporter": true
+      },
+      "labels": {
+        "org.mobyproject.buildkit.worker.executor": "oci",
+        "org.mobyproject.buildkit.worker.hostname": "7cfa9c27564b",
+        "org.mobyproject.buildkit.worker.network": "host",
+        "org.mobyproject.buildkit.worker.oci.process-mode": "sandbox",
+        "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+        "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+      },
+      "gcPolicy": [
+        {
+          "all": false,
+          "filter": [
+            "type==source.local type==exec.cachemount type==source.git.checkout"
+          ],
+          "keepDuration": "48h0m0s",
+          "maxUsedSpace": "488.3MiB"
+        },
+        {
+          "all": false,
+          "keepDuration": "1440h0m0s",
+          "reservedSpace": "9.313GiB",
+          "maxUsedSpace": "93.13GiB",
+          "minFreeSpace": "27.01GiB"
+        },
+        {
+          "all": false,
+          "reservedSpace": "9.313GiB",
+          "maxUsedSpace": "93.13GiB",
+          "minFreeSpace": "27.01GiB"
+        },
+        {
+          "all": true,
+          "reservedSpace": "9.313GiB",
+          "maxUsedSpace": "93.13GiB",
+          "minFreeSpace": "27.01GiB"
+        }
+      ]
+    }
+  ],
+  "name": "builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a",
+  "driver": "docker-container",
+  "lastActivity": "2026-11-30T17:41:44.000Z"
+}
+builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a0: v0.35.1
+with:
+  images: ghcr.io/bin5537/guestbook
+  tags: type=sha,prefix=,format=short
+type=raw,value=latest,enable={{is_default_branch}}
+
+  context: workflow
+  github-token: ***
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: bin5537/guestbook
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+(node:3465) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+eventName: pull_request
+sha: 0cf6c53af5ac38a1a8cd9794ea2e274d2dd1a8a4
+ref: refs/pull/3/merge
+workflow: Build and Push Image
+action: meta
+actor: bin5537
+runNumber: 1
+runId: 46476114011
+commitDate: Mon Nov 30 2026 17:41:27 GMT+0000 (Coordinated Universal Time)
+name=ghcr.io/bin5537/guestbook,enable=true
+type=raw,value=latest,enable={{is_default_branch}},priority=200
+type=sha,prefix=,format=short,enable=true,priority=100
+latest=auto
+prefix=
+prefixLatest=false
+suffix=
+suffixLatest=false
+0cf6c53
+ghcr.io/bin5537/guestbook:0cf6c53
+org.opencontainers.image.created=2026-11-30T17:41:48.221Z
+org.opencontainers.image.description=
+org.opencontainers.image.licenses=
+org.opencontainers.image.revision=0cf6c53af5ac38a1a8cd9794ea2e274d2dd1a8a4
+org.opencontainers.image.source=https://github.com/bin5537/devops-study
+org.opencontainers.image.title=devops-study
+org.opencontainers.image.url=https://github.com/bin5537/devops-study
+org.opencontainers.image.version=0cf6c53
+manifest:org.opencontainers.image.created=2026-11-30T17:41:48.221Z
+manifest:org.opencontainers.image.description=
+manifest:org.opencontainers.image.licenses=
+manifest:org.opencontainers.image.revision=0cf6c53af5ac38a1a8cd9794ea2e274d2dd1a8a4
+manifest:org.opencontainers.image.source=https://github.com/bin5537/devops-study
+manifest:org.opencontainers.image.title=devops-study
+manifest:org.opencontainers.image.url=https://github.com/bin5537/devops-study
+manifest:org.opencontainers.image.version=0cf6c53
+{
+  "tags": [
+    "ghcr.io/bin5537/guestbook:0cf6c53"
+  ],
+  "tag-names": [
+    "0cf6c53"
+  ],
+  "labels": {
+    "org.opencontainers.image.created": "2026-11-30T17:41:48.221Z",
+    "org.opencontainers.image.description": "",
+    "org.opencontainers.image.licenses": "",
+    "org.opencontainers.image.revision": "0cf6c53af5ac38a1a8cd9794ea2e274d2dd1a8a4",
+    "org.opencontainers.image.source": "https://github.com/bin5537/devops-study",
+    "org.opencontainers.image.title": "devops-study",
+    "org.opencontainers.image.url": "https://github.com/bin5537/devops-study",
+    "org.opencontainers.image.version": "0cf6c53"
+  },
+  "annotations": [
+    "manifest:org.opencontainers.image.created=2026-11-30T17:41:48.221Z",
+    "manifest:org.opencontainers.image.description=",
+    "manifest:org.opencontainers.image.licenses=",
+    "manifest:org.opencontainers.image.revision=0cf6c53af5ac38a1a8cd9794ea2e274d2dd1a8a4",
+    "manifest:org.opencontainers.image.source=https://github.com/bin5537/devops-study",
+    "manifest:org.opencontainers.image.title=devops-study",
+    "manifest:org.opencontainers.image.url=https://github.com/bin5537/devops-study",
+    "manifest:org.opencontainers.image.version=0cf6c53"
+  ]
+}
+{
+  "target": {
+    "docker-metadata-action": {
+      "tags": [
+        "ghcr.io/bin5537/guestbook:0cf6c53"
+      ],
+      "args": {
+        "DOCKER_META_IMAGES": "ghcr.io/bin5537/guestbook",
+        "DOCKER_META_VERSION": "0cf6c53"
+      }
+    }
+  }
+}
+{
+  "target": {
+    "docker-metadata-action": {
+      "labels": {
+        "org.opencontainers.image.created": "2026-11-30T17:41:48.221Z",
+        "org.opencontainers.image.description": "",
+        "org.opencontainers.image.licenses": "",
+        "org.opencontainers.image.revision": "0cf6c53af5ac38a1a8cd9794ea2e274d2dd1a8a4",
+        "org.opencontainers.image.source": "https://github.com/bin5537/devops-study",
+        "org.opencontainers.image.title": "devops-study",
+        "org.opencontainers.image.url": "https://github.com/bin5537/devops-study",
+        "org.opencontainers.image.version": "0cf6c53"
+      }
+    }
+  }
+}
+{
+  "target": {
+    "docker-metadata-action": {
+      "annotations": [
+        "manifest:org.opencontainers.image.created=2026-11-30T17:41:48.221Z",
+        "manifest:org.opencontainers.image.description=",
+        "manifest:org.opencontainers.image.licenses=",
+        "manifest:org.opencontainers.image.revision=0cf6c53af5ac38a1a8cd9794ea2e274d2dd1a8a4",
+        "manifest:org.opencontainers.image.source=https://github.com/bin5537/devops-study",
+        "manifest:org.opencontainers.image.title=devops-study",
+        "manifest:org.opencontainers.image.url=https://github.com/bin5537/devops-study",
+        "manifest:org.opencontainers.image.version=0cf6c53"
+      ]
+    }
+  }
+}
+with:
+  context: ./project/guestbook
+  push: false
+  tags: ghcr.io/bin5537/guestbook:0cf6c53
+  platforms: linux/amd64
+  load: false
+  no-cache: false
+  pull: false
+  github-token: ***
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: bin5537/guestbook
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+  DOCKER_METADATA_OUTPUT_VERSION: 0cf6c53
+  DOCKER_METADATA_OUTPUT_TAGS: ghcr.io/bin5537/guestbook:0cf6c53
+  DOCKER_METADATA_OUTPUT_TAG_NAMES: 0cf6c53
+  DOCKER_METADATA_OUTPUT_LABELS: org.opencontainers.image.created=2026-11-30T17:41:48.221Z
+org.opencontainers.image.description=
+org.opencontainers.image.licenses=
+org.opencontainers.image.revision=0cf6c53af5ac38a1a8cd9794ea2e274d2dd1a8a4
+org.opencontainers.image.source=https://github.com/bin5537/devops-study
+org.opencontainers.image.title=devops-study
+org.opencontainers.image.url=https://github.com/bin5537/devops-study
+org.opencontainers.image.version=0cf6c53
+  DOCKER_METADATA_OUTPUT_ANNOTATIONS: manifest:org.opencontainers.image.created=2026-11-30T17:41:48.221Z
+manifest:org.opencontainers.image.description=
+manifest:org.opencontainers.image.licenses=
+manifest:org.opencontainers.image.revision=0cf6c53af5ac38a1a8cd9794ea2e274d2dd1a8a4
+manifest:org.opencontainers.image.source=https://github.com/bin5537/devops-study
+manifest:org.opencontainers.image.title=devops-study
+manifest:org.opencontainers.image.url=https://github.com/bin5537/devops-study
+manifest:org.opencontainers.image.version=0cf6c53
+  DOCKER_METADATA_OUTPUT_JSON: {"tags":["ghcr.io/bin5537/guestbook:0cf6c53"],"tag-names":["0cf6c53"],"labels":{"org.opencontainers.image.created":"2026-11-30T17:41:48.221Z","org.opencontainers.image.description":"","org.opencontainers.image.licenses":"","org.opencontainers.image.revision":"0cf6c53af5ac38a1a8cd9794ea2e274d2dd1a8a4","org.opencontainers.image.source":"https://github.com/bin5537/devops-study","org.opencontainers.image.title":"devops-study","org.opencontainers.image.url":"https://github.com/bin5537/devops-study","org.opencontainers.image.version":"0cf6c53"},"annotations":["manifest:org.opencontainers.image.created=2026-11-30T17:41:48.221Z","manifest:org.opencontainers.image.description=","manifest:org.opencontainers.image.licenses=","manifest:org.opencontainers.image.revision=0cf6c53af5ac38a1a8cd9794ea2e274d2dd1a8a4","manifest:org.opencontainers.image.source=https://github.com/bin5537/devops-study","manifest:org.opencontainers.image.title=devops-study","manifest:org.opencontainers.image.url=https://github.com/bin5537/devops-study","manifest:org.opencontainers.image.version=0cf6c53"]}
+  DOCKER_METADATA_OUTPUT_BAKE_FILE_TAGS: /home/runner/work/_temp/docker-actions-toolkit-HOEOwN/docker-metadata-action-bake-tags.json
+  DOCKER_METADATA_OUTPUT_BAKE_FILE_LABELS: /home/runner/work/_temp/docker-actions-toolkit-HOEOwN/docker-metadata-action-bake-labels.json
+  DOCKER_METADATA_OUTPUT_BAKE_FILE_ANNOTATIONS: /home/runner/work/_temp/docker-actions-toolkit-HOEOwN/docker-metadata-action-bake-annotations.json
+  DOCKER_METADATA_OUTPUT_BAKE_FILE: /home/runner/work/_temp/docker-actions-toolkit-HOEOwN/docker-metadata-action-bake.json
+(node:3477) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+refs/pull/3/merge: read/write
+refs/heads/main: read
+[command]/usr/bin/docker version
+Client: Docker Engine - Community
+ Version:           29.4.2
+ API version:       1.54
+ Go version:        go1.26.2
+ Git commit:        055a478
+ Built:             Fri May  1 10:24:04 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.4.2
+  API version:      1.54 (minimum version 1.40)
+  Go version:       go1.26.2
+  Git commit:       d329809
+  Built:            Fri May  1 10:24:04 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+[command]/usr/bin/docker info
+Client: Docker Engine - Community
+ Version:    29.4.2
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.39.1
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.1.3
+    Path:     /usr/libexec/docker/cli-plugins/docker-compose
+
+Server:
+ Containers: 1
+  Running: 1
+  Paused: 0
+  Stopped: 0
+ Images: 8
+ Server Version: 29.4.2
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc version: v1.5.3-0-g46365c62
+ init version: de40ad0
+ Security Options:
+  apparmor
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 7.0.0-1020-azure
+ Operating System: Ubuntu 26.04.1 LTS
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 4
+ Total Memory: 15.61GiB
+ Name: runnervm3lb7s
+ ID: a6d3115e-9d26-40a8-b55a-6b18da56de28
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Username: githubactions
+ Experimental: false
+ Insecure Registries:
+  127.0.0.0/8
+  ::1/128
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+
+No proxy configuration found
+[command]/usr/bin/docker buildx version
+github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+{
+  "nodes": [
+    {
+      "name": "builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a0",
+      "endpoint": "unix:///var/run/docker.sock",
+      "status": "running",
+      "buildkitd-flags": "--allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host",
+      "buildkit": "v0.35.1",
+      "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/arm64,linux/riscv64,linux/ppc64le,linux/s390x,linux/386,linux/mips64le,linux/mips64,linux/loong64,linux/arm/v7,linux/arm/v6",
+      "features": {
+        "Automatically load images to the Docker Engine image store": true,
+        "Cache export": true,
+        "Direct push": true,
+        "Docker exporter": true,
+        "Multi-platform build": true,
+        "OCI exporter": true
+      },
+      "labels": {
+        "org.mobyproject.buildkit.worker.executor": "oci",
+        "org.mobyproject.buildkit.worker.hostname": "7cfa9c27564b",
+        "org.mobyproject.buildkit.worker.network": "host",
+        "org.mobyproject.buildkit.worker.oci.process-mode": "sandbox",
+        "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+        "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+      },
+      "gcPolicy": [
+        {
+          "all": false,
+          "filter": [
+            "type==source.local type==exec.cachemount type==source.git.checkout"
+          ],
+          "keepDuration": "48h0m0s",
+          "maxUsedSpace": "488.3MiB"
+        },
+        {
+          "all": false,
+          "keepDuration": "1440h0m0s",
+          "reservedSpace": "9.313GiB",
+          "maxUsedSpace": "93.13GiB",
+          "minFreeSpace": "27.01GiB"
+        },
+        {
+          "all": false,
+          "reservedSpace": "9.313GiB",
+          "maxUsedSpace": "93.13GiB",
+          "minFreeSpace": "27.01GiB"
+        },
+        {
+          "all": true,
+          "reservedSpace": "9.313GiB",
+          "maxUsedSpace": "93.13GiB",
+          "minFreeSpace": "27.01GiB"
+        }
+      ]
+    }
+  ],
+  "name": "builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a",
+  "driver": "docker-container",
+  "lastActivity": "2026-11-30T17:41:44.000Z"
+}
+[command]/usr/bin/docker buildx build --iidfile /home/runner/work/_temp/docker-actions-toolkit-dtE4Jo/build-iidfile-e112e2816c.txt --platform linux/amd64 --attest type=provenance,mode=max,builder-id=https://github.com/bin5537/devops-study/actions/runs/46476114011/attempts/1 --tag ghcr.io/bin5537/guestbook:0cf6c53 --metadata-file /home/runner/work/_temp/docker-actions-toolkit-dtE4Jo/build-metadata-8831eae632.json ./project/guestbook
+#0 building with "builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a" instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 534B done
+#1 DONE 0.0s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 120B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 18.09kB done
+#5 DONE 0.0s
+
+#6 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#6 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.0s done
+#6 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.0s done
+#6 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.1s done
+#6 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.1s done
+#6 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#6 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.7s done
+#6 DONE 0.8s
+
+#6 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.1s done
+#6 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+#6 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.3s done
+#6 DONE 1.2s
+
+#6 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 done
+#6 DONE 1.2s
+
+#7 [2/6] WORKDIR /app
+#7 DONE 0.1s
+
+#8 [3/6] COPY requirements.txt .
+#8 DONE 0.0s
+
+#9 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#9 1.463 Collecting Flask==3.0.3 (from -r requirements.txt (line 1))
+#9 1.506   Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+#9 1.544 Collecting redis==5.0.7 (from -r requirements.txt (line 2))
+#9 1.555   Downloading redis-5.0.7-py3-none-any.whl.metadata (9.3 kB)
+#9 1.583 Collecting Werkzeug>=3.0.0 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 1.594   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#9 1.613 Collecting Jinja2>=3.1.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 1.623   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 1.639 Collecting itsdangerous>=2.1.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 1.652   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#9 1.674 Collecting click>=8.1.3 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 1.684   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 1.699 Collecting blinker>=1.6.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 1.709   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#9 1.772 Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1))
+#9 1.785   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#9 1.802 Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+#9 1.822 Downloading redis-5.0.7-py3-none-any.whl (252 kB)
+#9 1.839 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#9 1.851 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 1.863 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#9 1.873 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 1.884 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#9 1.896 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#9 1.919 Installing collected packages: redis, MarkupSafe, itsdangerous, click, blinker, Werkzeug, Jinja2, Flask
+#9 2.463 Successfully installed Flask-3.0.3 Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 itsdangerous-2.2.0 redis-5.0.7
+#9 2.463 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 2.535 
+#9 2.535 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#9 2.535 [notice] To update, run: pip install --upgrade pip
+#9 DONE 2.6s
+
+#10 [5/6] COPY . .
+#10 DONE 0.0s
+
+#11 [6/6] RUN useradd -m appuser
+#11 DONE 0.1s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+WARNING: No output specified with docker-container driver. Build result will only remain in the build cache. To push result image into registry use --push or to load image into docker use --load
+{
+  "buildx.build.provenance": {
+    "builder": {
+      "id": "https://github.com/bin5537/devops-study/actions/runs/46476114011/attempts/1"
+    },
+    "buildType": "https://mobyproject.org/buildkit@v1",
+    "materials": [
+      {
+        "uri": "pkg:docker/python@3.12-slim?platform=linux%2Famd64",
+        "digest": {
+          "sha256": "5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+        }
+      }
+    ],
+    "invocation": {
+      "configSource": {
+        "entryPoint": "Dockerfile"
+      },
+      "parameters": {
+        "frontend": "dockerfile.v0",
+        "locals": [
+          {
+            "name": "context"
+          },
+          {
+            "name": "dockerfile"
+          }
+        ],
+        "root": {
+          "configSource": {
+            "path": "Dockerfile"
+          },
+          "request": {
+            "args": {
+              "vcs:localdir:context": "project/guestbook",
+              "vcs:localdir:dockerfile": "project/guestbook",
+              "vcs:revision": "0cf6c53af5ac38a1a8cd9794ea2e274d2dd1a8a4",
+              "vcs:source": "https://github.com/bin5537/devops-study"
+            }
+          }
+        },
+        "compatibilityVersion": 30
+      },
+      "environment": {
+        "dockerfileVersion": "1.29.0",
+        "github_actor": "bin5537",
+        "github_actor_id": "180620399",
+        "github_event_name": "pull_request",
+        "github_event_payload": {
+          "action": "opened",
+          "number": 3,
+          "pull_request": {
+            "_links": {
+              "comments": {
+                "href": "https://api.github.com/repos/bin5537/devops-study/issues/3/comments"
+              },
+              "commits": {
+                "href": "https://api.github.com/repos/bin5537/devops-study/pulls/3/commits"
+              },
+              "html": {
+                "href": "https://github.com/bin5537/devops-study/pull/3"
+              },
+              "issue": {
+                "href": "https://api.github.com/repos/bin5537/devops-study/issues/3"
+              },
+              "review_comment": {
+                "href": "https://api.github.com/repos/bin5537/devops-study/pulls/comments{/number}"
+              },
+              "review_comments": {
+                "href": "https://api.github.com/repos/bin5537/devops-study/pulls/3/comments"
+              },
+              "self": {
+                "href": "https://api.github.com/repos/bin5537/devops-study/pulls/3"
+              },
+              "statuses": {
+                "href": "https://api.github.com/repos/bin5537/devops-study/statuses/4fd8f7c84202beb482e7d95f3beb99b81c15cf6d"
+              }
+            },
+            "active_lock_reason": null,
+            "additions": 1026,
+            "assignee": null,
+            "assignees": [],
+            "author_association": "OWNER",
+            "auto_merge": null,
+            "base": {
+              "label": "bin5537:main",
+              "ref": "main",
+              "repo": {
+                "allow_auto_merge": false,
+                "allow_forking": true,
+                "allow_merge_commit": true,
+                "allow_rebase_merge": true,
+                "allow_squash_merge": true,
+                "allow_update_branch": false,
+                "archive_url": "https://api.github.com/repos/bin5537/devops-study/{archive_format}{/ref}",
+                "archived": false,
+                "assignees_url": "https://api.github.com/repos/bin5537/devops-study/assignees{/user}",
+                "blobs_url": "https://api.github.com/repos/bin5537/devops-study/git/blobs{/sha}",
+                "branches_url": "https://api.github.com/repos/bin5537/devops-study/branches{/branch}",
+                "clone_url": "https://github.com/bin5537/devops-study.git",
+                "collaborators_url": "https://api.github.com/repos/bin5537/devops-study/collaborators{/collaborator}",
+                "comments_url": "https://api.github.com/repos/bin5537/devops-study/comments{/number}",
+                "commits_url": "https://api.github.com/repos/bin5537/devops-study/commits{/sha}",
+                "compare_url": "https://api.github.com/repos/bin5537/devops-study/compare/{base}...{head}",
+                "contents_url": "https://api.github.com/repos/bin5537/devops-study/contents/{+path}",
+                "contributors_url": "https://api.github.com/repos/bin5537/devops-study/contributors",
+                "created_at": "2026-10-23T07:38:17Z",
+                "default_branch": "main",
+                "delete_branch_on_merge": false,
+                "deployments_url": "https://api.github.com/repos/bin5537/devops-study/deployments",
+                "description": null,
+                "disabled": false,
+                "downloads_url": "https://api.github.com/repos/bin5537/devops-study/downloads",
+                "events_url": "https://api.github.com/repos/bin5537/devops-study/events",
+                "fork": false,
+                "forks": 0,
+                "forks_count": 0,
+                "forks_url": "https://api.github.com/repos/bin5537/devops-study/forks",
+                "full_name": "bin5537/devops-study",
+                "git_commits_url": "https://api.github.com/repos/bin5537/devops-study/git/commits{/sha}",
+                "git_refs_url": "https://api.github.com/repos/bin5537/devops-study/git/refs{/sha}",
+                "git_tags_url": "https://api.github.com/repos/bin5537/devops-study/git/tags{/sha}",
+                "git_url": "git://github.com/bin5537/devops-study.git",
+                "has_discussions": false,
+                "has_downloads": false,
+                "has_issues": true,
+                "has_pages": false,
+                "has_projects": true,
+                "has_pull_requests": true,
+                "has_wiki": true,
+                "homepage": null,
+                "hooks_url": "https://api.github.com/repos/bin5537/devops-study/hooks",
+                "html_url": "https://github.com/bin5537/devops-study",
+                "id": 1430730724,
+                "is_template": false,
+                "issue_comment_url": "https://api.github.com/repos/bin5537/devops-study/issues/comments{/number}",
+                "issue_events_url": "https://api.github.com/repos/bin5537/devops-study/issues/events{/number}",
+                "issues_url": "https://api.github.com/repos/bin5537/devops-study/issues{/number}",
+                "keys_url": "https://api.github.com/repos/bin5537/devops-study/keys{/key_id}",
+                "labels_url": "https://api.github.com/repos/bin5537/devops-study/labels{/name}",
+                "language": "Shell",
+                "languages_url": "https://api.github.com/repos/bin5537/devops-study/languages",
+                "license": null,
+                "merge_commit_message": "PR_TITLE",
+                "merge_commit_title": "MERGE_MESSAGE",
+                "merges_url": "https://api.github.com/repos/bin5537/devops-study/merges",
+                "milestones_url": "https://api.github.com/repos/bin5537/devops-study/milestones{/number}",
+                "mirror_url": null,
+                "name": "devops-study",
+                "node_id": "R_kgDOVUc35A",
+                "notifications_url": "https://api.github.com/repos/bin5537/devops-study/notifications{?since,all,participating}",
+                "open_issues": 1,
+                "open_issues_count": 1,
+                "owner": {
+                  "avatar_url": "https://avatars.githubusercontent.com/u/180620399?v=4",
+                  "events_url": "https://api.github.com/users/bin5537/events{/privacy}",
+                  "followers_url": "https://api.github.com/users/bin5537/followers",
+                  "following_url": "https://api.github.com/users/bin5537/following{/other_user}",
+                  "gists_url": "https://api.github.com/users/bin5537/gists{/gist_id}",
+                  "gravatar_id": "",
+                  "html_url": "https://github.com/bin5537",
+                  "id": 180620399,
+                  "login": "bin5537",
+                  "node_id": "U_kgDOCsQMbw",
+                  "organizations_url": "https://api.github.com/users/bin5537/orgs",
+                  "received_events_url": "https://api.github.com/users/bin5537/received_events",
+                  "repos_url": "https://api.github.com/users/bin5537/repos",
+                  "site_admin": false,
+                  "starred_url": "https://api.github.com/users/bin5537/starred{/owner}{/repo}",
+                  "subscriptions_url": "https://api.github.com/users/bin5537/subscriptions",
+                  "type": "User",
+                  "url": "https://api.github.com/users/bin5537",
+                  "user_view_type": "public"
+                },
+                "private": false,
+                "pull_request_creation_policy": "all",
+                "pulls_url": "https://api.github.com/repos/bin5537/devops-study/pulls{/number}",
+                "pushed_at": "2026-11-30T17:41:23Z",
+                "releases_url": "https://api.github.com/repos/bin5537/devops-study/releases{/id}",
+                "size": 74,
+                "squash_merge_commit_message": "COMMIT_MESSAGES",
+                "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+                "ssh_url": "git@github.com:bin5537/devops-study.git",
+                "stargazers_count": 0,
+                "stargazers_url": "https://api.github.com/repos/bin5537/devops-study/stargazers",
+                "statuses_url": "https://api.github.com/repos/bin5537/devops-study/statuses/{sha}",
+                "subscribers_url": "https://api.github.com/repos/bin5537/devops-study/subscribers",
+                "subscription_url": "https://api.github.com/repos/bin5537/devops-study/subscription",
+                "svn_url": "https://github.com/bin5537/devops-study",
+                "tags_url": "https://api.github.com/repos/bin5537/devops-study/tags",
+                "teams_url": "https://api.github.com/repos/bin5537/devops-study/teams",
+                "topics": [],
+                "trees_url": "https://api.github.com/repos/bin5537/devops-study/git/trees{/sha}",
+                "updated_at": "2026-10-26T10:40:09Z",
+                "url": "https://api.github.com/repos/bin5537/devops-study",
+                "use_squash_pr_title_as_default": false,
+                "visibility": "public",
+                "watchers": 0,
+                "watchers_count": 0,
+                "web_commit_signoff_required": false
+              },
+              "sha": "1d7acf322cab6863e17e381504d776bc349b6ea2",
+              "user": {
+                "avatar_url": "https://avatars.githubusercontent.com/u/180620399?v=4",
+                "events_url": "https://api.github.com/users/bin5537/events{/privacy}",
+                "followers_url": "https://api.github.com/users/bin5537/followers",
+                "following_url": "https://api.github.com/users/bin5537/following{/other_user}",
+                "gists_url": "https://api.github.com/users/bin5537/gists{/gist_id}",
+                "gravatar_id": "",
+                "html_url": "https://github.com/bin5537",
+                "id": 180620399,
+                "login": "bin5537",
+                "node_id": "U_kgDOCsQMbw",
+                "organizations_url": "https://api.github.com/users/bin5537/orgs",
+                "received_events_url": "https://api.github.com/users/bin5537/received_events",
+                "repos_url": "https://api.github.com/users/bin5537/repos",
+                "site_admin": false,
+                "starred_url": "https://api.github.com/users/bin5537/starred{/owner}{/repo}",
+                "subscriptions_url": "https://api.github.com/users/bin5537/subscriptions",
+                "type": "User",
+                "url": "https://api.github.com/users/bin5537",
+                "user_view_type": "public"
+              }
+            },
+            "body": "DevOps 방명록 프로젝트의 최종 단계 — 로컬 도커에서 쿠버네티스·CI·GitOps 까지 자동화.\n\n## 추가한 것\n- **project/guestbook** : 앱 + 단위 테스트(tests) + 쿠버네티스 매니페스트(k8s)\n  - ConfigMap / Secret / Redis / Deployment(liveness·readiness 프로브) / Service\n- **.github/workflows**\n  - `build.yml` — 린트 → 테스트 → 이미지 빌드 → GHCR 푸시 (12주차)\n  - `k8s-verify.yml` — kind 클러스터에 배포·프로브·자가치유·스케일 실제 실행 (11주차)\n  - `gitops-verify.yml` — kind + ArgoCD 로 Git 동기화·selfHeal 실제 실행 (13주차)\n- **project/argocd-application.yaml** — ArgoCD Application(auto-sync·prune·selfHeal)\n\n## 검증\n- 로컬: `ruff` 린트 통과, `unittest` 2건 통과\n- CI(이 PR): 린트·테스트·빌드 통과 확인\n- k8s-verify / gitops-verify: Actions 에서 실제 kubectl 로그로 결과 확인",
+            "changed_files": 18,
+            "closed_at": null,
+            "comments": 0,
+            "comments_url": "https://api.github.com/repos/bin5537/devops-study/issues/3/comments",
+            "commits": 1,
+            "commits_url": "https://api.github.com/repos/bin5537/devops-study/pulls/3/commits",
+            "created_at": "2026-11-30T17:41:26Z",
+            "deletions": 40,
+            "diff_url": "https://github.com/bin5537/devops-study/pull/3.diff",
+            "draft": false,
+            "head": {
+              "label": "bin5537:feature/project-cicd",
+              "ref": "feature/project-cicd",
+              "repo": {
+                "allow_auto_merge": false,
+                "allow_forking": true,
+                "allow_merge_commit": true,
+                "allow_rebase_merge": true,
+                "allow_squash_merge": true,
+                "allow_update_branch": false,
+                "archive_url": "https://api.github.com/repos/bin5537/devops-study/{archive_format}{/ref}",
+                "archived": false,
+                "assignees_url": "https://api.github.com/repos/bin5537/devops-study/assignees{/user}",
+                "blobs_url": "https://api.github.com/repos/bin5537/devops-study/git/blobs{/sha}",
+                "branches_url": "https://api.github.com/repos/bin5537/devops-study/branches{/branch}",
+                "clone_url": "https://github.com/bin5537/devops-study.git",
+                "collaborators_url": "https://api.github.com/repos/bin5537/devops-study/collaborators{/collaborator}",
+                "comments_url": "https://api.github.com/repos/bin5537/devops-study/comments{/number}",
+                "commits_url": "https://api.github.com/repos/bin5537/devops-study/commits{/sha}",
+                "compare_url": "https://api.github.com/repos/bin5537/devops-study/compare/{base}...{head}",
+                "contents_url": "https://api.github.com/repos/bin5537/devops-study/contents/{+path}",
+                "contributors_url": "https://api.github.com/repos/bin5537/devops-study/contributors",
+                "created_at": "2026-10-23T07:38:17Z",
+                "default_branch": "main",
+                "delete_branch_on_merge": false,
+                "deployments_url": "https://api.github.com/repos/bin5537/devops-study/deployments",
+                "description": null,
+                "disabled": false,
+                "downloads_url": "https://api.github.com/repos/bin5537/devops-study/downloads",
+                "events_url": "https://api.github.com/repos/bin5537/devops-study/events",
+                "fork": false,
+                "forks": 0,
+                "forks_count": 0,
+                "forks_url": "https://api.github.com/repos/bin5537/devops-study/forks",
+                "full_name": "bin5537/devops-study",
+                "git_commits_url": "https://api.github.com/repos/bin5537/devops-study/git/commits{/sha}",
+                "git_refs_url": "https://api.github.com/repos/bin5537/devops-study/git/refs{/sha}",
+                "git_tags_url": "https://api.github.com/repos/bin5537/devops-study/git/tags{/sha}",
+                "git_url": "git://github.com/bin5537/devops-study.git",
+                "has_discussions": false,
+                "has_downloads": false,
+                "has_issues": true,
+                "has_pages": false,
+                "has_projects": true,
+                "has_pull_requests": true,
+                "has_wiki": true,
+                "homepage": null,
+                "hooks_url": "https://api.github.com/repos/bin5537/devops-study/hooks",
+                "html_url": "https://github.com/bin5537/devops-study",
+                "id": 1430730724,
+                "is_template": false,
+                "issue_comment_url": "https://api.github.com/repos/bin5537/devops-study/issues/comments{/number}",
+                "issue_events_url": "https://api.github.com/repos/bin5537/devops-study/issues/events{/number}",
+                "issues_url": "https://api.github.com/repos/bin5537/devops-study/issues{/number}",
+                "keys_url": "https://api.github.com/repos/bin5537/devops-study/keys{/key_id}",
+                "labels_url": "https://api.github.com/repos/bin5537/devops-study/labels{/name}",
+                "language": "Shell",
+                "languages_url": "https://api.github.com/repos/bin5537/devops-study/languages",
+                "license": null,
+                "merge_commit_message": "PR_TITLE",
+                "merge_commit_title": "MERGE_MESSAGE",
+                "merges_url": "https://api.github.com/repos/bin5537/devops-study/merges",
+                "milestones_url": "https://api.github.com/repos/bin5537/devops-study/milestones{/number}",
+                "mirror_url": null,
+                "name": "devops-study",
+                "node_id": "R_kgDOVUc35A",
+                "notifications_url": "https://api.github.com/repos/bin5537/devops-study/notifications{?since,all,participating}",
+                "open_issues": 1,
+                "open_issues_count": 1,
+                "owner": {
+                  "avatar_url": "https://avatars.githubusercontent.com/u/180620399?v=4",
+                  "events_url": "https://api.github.com/users/bin5537/events{/privacy}",
+                  "followers_url": "https://api.github.com/users/bin5537/followers",
+                  "following_url": "https://api.github.com/users/bin5537/following{/other_user}",
+                  "gists_url": "https://api.github.com/users/bin5537/gists{/gist_id}",
+                  "gravatar_id": "",
+                  "html_url": "https://github.com/bin5537",
+                  "id": 180620399,
+                  "login": "bin5537",
+                  "node_id": "U_kgDOCsQMbw",
+                  "organizations_url": "https://api.github.com/users/bin5537/orgs",
+                  "received_events_url": "https://api.github.com/users/bin5537/received_events",
+                  "repos_url": "https://api.github.com/users/bin5537/repos",
+                  "site_admin": false,
+                  "starred_url": "https://api.github.com/users/bin5537/starred{/owner}{/repo}",
+                  "subscriptions_url": "https://api.github.com/users/bin5537/subscriptions",
+                  "type": "User",
+                  "url": "https://api.github.com/users/bin5537",
+                  "user_view_type": "public"
+                },
+                "private": false,
+                "pull_request_creation_policy": "all",
+                "pulls_url": "https://api.github.com/repos/bin5537/devops-study/pulls{/number}",
+                "pushed_at": "2026-11-30T17:41:23Z",
+                "releases_url": "https://api.github.com/repos/bin5537/devops-study/releases{/id}",
+                "size": 74,
+                "squash_merge_commit_message": "COMMIT_MESSAGES",
+                "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+                "ssh_url": "git@github.com:bin5537/devops-study.git",
+                "stargazers_count": 0,
+                "stargazers_url": "https://api.github.com/repos/bin5537/devops-study/stargazers",
+                "statuses_url": "https://api.github.com/repos/bin5537/devops-study/statuses/{sha}",
+                "subscribers_url": "https://api.github.com/repos/bin5537/devops-study/subscribers",
+                "subscription_url": "https://api.github.com/repos/bin5537/devops-study/subscription",
+                "svn_url": "https://github.com/bin5537/devops-study",
+                "tags_url": "https://api.github.com/repos/bin5537/devops-study/tags",
+                "teams_url": "https://api.github.com/repos/bin5537/devops-study/teams",
+                "topics": [],
+                "trees_url": "https://api.github.com/repos/bin5537/devops-study/git/trees{/sha}",
+                "updated_at": "2026-10-26T10:40:09Z",
+                "url": "https://api.github.com/repos/bin5537/devops-study",
+                "use_squash_pr_title_as_default": false,
+                "visibility": "public",
+                "watchers": 0,
+                "watchers_count": 0,
+                "web_commit_signoff_required": false
+              },
+              "sha": "4fd8f7c84202beb482e7d95f3beb99b81c15cf6d",
+              "user": {
+                "avatar_url": "https://avatars.githubusercontent.com/u/180620399?v=4",
+                "events_url": "https://api.github.com/users/bin5537/events{/privacy}",
+                "followers_url": "https://api.github.com/users/bin5537/followers",
+                "following_url": "https://api.github.com/users/bin5537/following{/other_user}",
+                "gists_url": "https://api.github.com/users/bin5537/gists{/gist_id}",
+                "gravatar_id": "",
+                "html_url": "https://github.com/bin5537",
+                "id": 180620399,
+                "login": "bin5537",
+                "node_id": "U_kgDOCsQMbw",
+                "organizations_url": "https://api.github.com/users/bin5537/orgs",
+                "received_events_url": "https://api.github.com/users/bin5537/received_events",
+                "repos_url": "https://api.github.com/users/bin5537/repos",
+                "site_admin": false,
+                "starred_url": "https://api.github.com/users/bin5537/starred{/owner}{/repo}",
+                "subscriptions_url": "https://api.github.com/users/bin5537/subscriptions",
+                "type": "User",
+                "url": "https://api.github.com/users/bin5537",
+                "user_view_type": "public"
+              }
+            },
+            "html_url": "https://github.com/bin5537/devops-study/pull/3",
+            "id": 5570546491,
+            "issue_url": "https://api.github.com/repos/bin5537/devops-study/issues/3",
+            "labels": [],
+            "locked": false,
+            "maintainer_can_modify": false,
+            "merge_commit_sha": null,
+            "mergeable": null,
+            "mergeable_state": "unknown",
+            "merged": false,
+            "merged_at": null,
+            "merged_by": null,
+            "milestone": null,
+            "node_id": "PR_kwDOVUc35M8AAAABTAfLOw",
+            "number": 3,
+            "patch_url": "https://github.com/bin5537/devops-study/pull/3.patch",
+            "rebaseable": null,
+            "requested_reviewers": [],
+            "requested_teams": [],
+            "review_comment_url": "https://api.github.com/repos/bin5537/devops-study/pulls/comments{/number}",
+            "review_comments": 0,
+            "review_comments_url": "https://api.github.com/repos/bin5537/devops-study/pulls/3/comments",
+            "state": "open",
+            "statuses_url": "https://api.github.com/repos/bin5537/devops-study/statuses/4fd8f7c84202beb482e7d95f3beb99b81c15cf6d",
+            "title": "최종 프로젝트: 쿠버네티스 배포 + CI + GitOps 파이프라인",
+            "updated_at": "2026-11-30T17:41:26Z",
+            "url": "https://api.github.com/repos/bin5537/devops-study/pulls/3",
+            "user": {
+              "avatar_url": "https://avatars.githubusercontent.com/u/180620399?v=4",
+              "events_url": "https://api.github.com/users/bin5537/events{/privacy}",
+              "followers_url": "https://api.github.com/users/bin5537/followers",
+              "following_url": "https://api.github.com/users/bin5537/following{/other_user}",
+              "gists_url": "https://api.github.com/users/bin5537/gists{/gist_id}",
+              "gravatar_id": "",
+              "html_url": "https://github.com/bin5537",
+              "id": 180620399,
+              "login": "bin5537",
+              "node_id": "U_kgDOCsQMbw",
+              "organizations_url": "https://api.github.com/users/bin5537/orgs",
+              "received_events_url": "https://api.github.com/users/bin5537/received_events",
+              "repos_url": "https://api.github.com/users/bin5537/repos",
+              "site_admin": false,
+              "starred_url": "https://api.github.com/users/bin5537/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/bin5537/subscriptions",
+              "type": "User",
+              "url": "https://api.github.com/users/bin5537",
+              "user_view_type": "public"
+            }
+          },
+          "repository": {
+            "allow_forking": true,
+            "archive_url": "https://api.github.com/repos/bin5537/devops-study/{archive_format}{/ref}",
+            "archived": false,
+            "assignees_url": "https://api.github.com/repos/bin5537/devops-study/assignees{/user}",
+            "blobs_url": "https://api.github.com/repos/bin5537/devops-study/git/blobs{/sha}",
+            "branches_url": "https://api.github.com/repos/bin5537/devops-study/branches{/branch}",
+            "clone_url": "https://github.com/bin5537/devops-study.git",
+            "collaborators_url": "https://api.github.com/repos/bin5537/devops-study/collaborators{/collaborator}",
+            "comments_url": "https://api.github.com/repos/bin5537/devops-study/comments{/number}",
+            "commits_url": "https://api.github.com/repos/bin5537/devops-study/commits{/sha}",
+            "compare_url": "https://api.github.com/repos/bin5537/devops-study/compare/{base}...{head}",
+            "contents_url": "https://api.github.com/repos/bin5537/devops-study/contents/{+path}",
+            "contributors_url": "https://api.github.com/repos/bin5537/devops-study/contributors",
+            "created_at": "2026-10-23T07:38:17Z",
+            "default_branch": "main",
+            "deployments_url": "https://api.github.com/repos/bin5537/devops-study/deployments",
+            "description": null,
+            "disabled": false,
+            "downloads_url": "https://api.github.com/repos/bin5537/devops-study/downloads",
+            "events_url": "https://api.github.com/repos/bin5537/devops-study/events",
+            "fork": false,
+            "forks": 0,
+            "forks_count": 0,
+            "forks_url": "https://api.github.com/repos/bin5537/devops-study/forks",
+            "full_name": "bin5537/devops-study",
+            "git_commits_url": "https://api.github.com/repos/bin5537/devops-study/git/commits{/sha}",
+            "git_refs_url": "https://api.github.com/repos/bin5537/devops-study/git/refs{/sha}",
+            "git_tags_url": "https://api.github.com/repos/bin5537/devops-study/git/tags{/sha}",
+            "git_url": "git://github.com/bin5537/devops-study.git",
+            "has_discussions": false,
+            "has_downloads": false,
+            "has_issues": true,
+            "has_pages": false,
+            "has_projects": true,
+            "has_pull_requests": true,
+            "has_wiki": true,
+            "homepage": null,
+            "hooks_url": "https://api.github.com/repos/bin5537/devops-study/hooks",
+            "html_url": "https://github.com/bin5537/devops-study",
+            "id": 1430730724,
+            "is_template": false,
+            "issue_comment_url": "https://api.github.com/repos/bin5537/devops-study/issues/comments{/number}",
+            "issue_events_url": "https://api.github.com/repos/bin5537/devops-study/issues/events{/number}",
+            "issues_url": "https://api.github.com/repos/bin5537/devops-study/issues{/number}",
+            "keys_url": "https://api.github.com/repos/bin5537/devops-study/keys{/key_id}",
+            "labels_url": "https://api.github.com/repos/bin5537/devops-study/labels{/name}",
+            "language": "Shell",
+            "languages_url": "https://api.github.com/repos/bin5537/devops-study/languages",
+            "license": null,
+            "merges_url": "https://api.github.com/repos/bin5537/devops-study/merges",
+            "milestones_url": "https://api.github.com/repos/bin5537/devops-study/milestones{/number}",
+            "mirror_url": null,
+            "name": "devops-study",
+            "node_id": "R_kgDOVUc35A",
+            "notifications_url": "https://api.github.com/repos/bin5537/devops-study/notifications{?since,all,participating}",
+            "open_issues": 1,
+            "open_issues_count": 1,
+            "owner": {
+              "avatar_url": "https://avatars.githubusercontent.com/u/180620399?v=4",
+              "events_url": "https://api.github.com/users/bin5537/events{/privacy}",
+              "followers_url": "https://api.github.com/users/bin5537/followers",
+              "following_url": "https://api.github.com/users/bin5537/following{/other_user}",
+              "gists_url": "https://api.github.com/users/bin5537/gists{/gist_id}",
+              "gravatar_id": "",
+              "html_url": "https://github.com/bin5537",
+              "id": 180620399,
+              "login": "bin5537",
+              "node_id": "U_kgDOCsQMbw",
+              "organizations_url": "https://api.github.com/users/bin5537/orgs",
+              "received_events_url": "https://api.github.com/users/bin5537/received_events",
+              "repos_url": "https://api.github.com/users/bin5537/repos",
+              "site_admin": false,
+              "starred_url": "https://api.github.com/users/bin5537/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/bin5537/subscriptions",
+              "type": "User",
+              "url": "https://api.github.com/users/bin5537",
+              "user_view_type": "public"
+            },
+            "private": false,
+            "pull_request_creation_policy": "all",
+            "pulls_url": "https://api.github.com/repos/bin5537/devops-study/pulls{/number}",
+            "pushed_at": "2026-11-30T17:41:23Z",
+            "releases_url": "https://api.github.com/repos/bin5537/devops-study/releases{/id}",
+            "size": 74,
+            "ssh_url": "git@github.com:bin5537/devops-study.git",
+            "stargazers_count": 0,
+            "stargazers_url": "https://api.github.com/repos/bin5537/devops-study/stargazers",
+            "statuses_url": "https://api.github.com/repos/bin5537/devops-study/statuses/{sha}",
+            "subscribers_url": "https://api.github.com/repos/bin5537/devops-study/subscribers",
+            "subscription_url": "https://api.github.com/repos/bin5537/devops-study/subscription",
+            "svn_url": "https://github.com/bin5537/devops-study",
+            "tags_url": "https://api.github.com/repos/bin5537/devops-study/tags",
+            "teams_url": "https://api.github.com/repos/bin5537/devops-study/teams",
+            "topics": [],
+            "trees_url": "https://api.github.com/repos/bin5537/devops-study/git/trees{/sha}",
+            "updated_at": "2026-10-26T10:40:09Z",
+            "url": "https://api.github.com/repos/bin5537/devops-study",
+            "visibility": "public",
+            "watchers": 0,
+            "watchers_count": 0,
+            "web_commit_signoff_required": false
+          },
+          "sender": {
+            "avatar_url": "https://avatars.githubusercontent.com/u/180620399?v=4",
+            "events_url": "https://api.github.com/users/bin5537/events{/privacy}",
+            "followers_url": "https://api.github.com/users/bin5537/followers",
+            "following_url": "https://api.github.com/users/bin5537/following{/other_user}",
+            "gists_url": "https://api.github.com/users/bin5537/gists{/gist_id}",
+            "gravatar_id": "",
+            "html_url": "https://github.com/bin5537",
+            "id": 180620399,
+            "login": "bin5537",
+            "node_id": "U_kgDOCsQMbw",
+            "organizations_url": "https://api.github.com/users/bin5537/orgs",
+            "received_events_url": "https://api.github.com/users/bin5537/received_events",
+            "repos_url": "https://api.github.com/users/bin5537/repos",
+            "site_admin": false,
+            "starred_url": "https://api.github.com/users/bin5537/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/bin5537/subscriptions",
+            "type": "User",
+            "url": "https://api.github.com/users/bin5537",
+            "user_view_type": "public"
+          }
+        },
+        "github_job": "build",
+        "github_ref": "refs/pull/3/merge",
+        "github_ref_name": "3/merge",
+        "github_ref_protected": "false",
+        "github_ref_type": "branch",
+        "github_repository": "bin5537/devops-study",
+        "github_repository_id": "1430730724",
+        "github_repository_owner": "bin5537",
+        "github_repository_owner_id": "180620399",
+        "github_run_attempt": "1",
+        "github_run_id": "46476114011",
+        "github_run_number": "1",
+        "github_runner_arch": "X64",
+        "github_runner_environment": "github-hosted",
+        "github_runner_image_os": "ubuntu26",
+        "github_runner_image_version": "20261122.9.1",
+        "github_runner_name": "GitHub Actions 1000000845",
+        "github_runner_os": "Linux",
+        "github_runner_tracking_id": "github_fda2c3a2-95da-4347-beaf-2c72d8f763c1",
+        "github_server_url": "https://github.com",
+        "github_triggering_actor": "bin5537",
+        "github_workflow": "Build and Push Image",
+        "github_workflow_ref": "bin5537/devops-study/.github/workflows/build.yml@refs/pull/3/merge",
+        "github_workflow_sha": "0cf6c53af5ac38a1a8cd9794ea2e274d2dd1a8a4",
+        "platform": "linux/amd64"
+      }
+    }
+  },
+  "buildx.build.ref": "builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a/builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a0/zuz1l7o2ql5hiuvsw51mqrj2d"
+}
+builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a/builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a0/zuz1l7o2ql5hiuvsw51mqrj2d
+Build summary supported!
+Post job cleanup.
+exporting build record to /home/runner/work/_temp/docker-actions-toolkit-EKq2Ia/export
+(node:3853) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[command]/usr/bin/docker buildx history export --builder builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a --output /home/runner/work/_temp/docker-actions-toolkit-EKq2Ia/export/bin5537~devops-study~ZUZ1L7.dockerbuild zuz1l7o2ql5hiuvsw51mqrj2d --finalize
+Build record written to /home/runner/work/_temp/docker-actions-toolkit-EKq2Ia/export/bin5537~devops-study~ZUZ1L7.dockerbuild (29.48 KB)
+Uploading bin5537~devops-study~ZUZ1L7.dockerbuild to blob storage
+Beginning upload of artifact content to blob storage
+(node:3853) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Uploaded bytes 30183
+Finished uploading artifact content to blob storage!
+SHA256 hash of uploaded artifact is 577aaef1d59887317b87460ab28eeb36b9ad76a623be41f86ff8a7da92d5525a
+Finalizing artifact upload
+Artifact successfully finalized (15404917874)
+Artifact download URL: https://github.com/bin5537/devops-study/actions/runs/46476114011/artifacts/15404917874
+Writing summary
+State not set
+Post job cleanup.
+(node:3991) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[command]/usr/bin/docker buildx rm builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a
+builder-0bd2a28d-83a5-47dc-8376-61b05fb36d4a removed
+State not set
+Post job cleanup.
+Caching docker.io--tonistiigi--binfmt-latest-linux-x64 to GitHub Actions cache
+(node:4121) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/devops-study/devops-study --files-from manifest.txt --use-compress-program zstdmt
+(node:4121) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Sent 32698165 of 32698165 (100.0%), 31.2 MBs/sec
+Post job cleanup.
+(node:4145) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/ebfe3c66-4f34-4dd2-9fba-4d421e054858' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/devops-study/devops-study
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, docker/build-push-action@v6, docker/metadata-action@v5, docker/setup-buildx-action@v3, docker/setup-qemu-action@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

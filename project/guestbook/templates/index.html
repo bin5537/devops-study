@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ title }}</title>
+  <style>
+    /* B1N2DA LMS 디자인 토큰을 그대로 가져온 방명록 (토큰 v3) */
+    :root{
+      --accent: {{ color }};
+      --accent-ink: color-mix(in srgb, {{ color }} 80%, #000);
+      --accent-weak: color-mix(in srgb, {{ color }} 10%, #fff);
+      --accent-on:#fff;
+      --bg:#f2f4f6; --surface:#fff; --surface-2:#f4f5f7; --surface-3:#e8ebee;
+      --line:rgba(2,32,71,.08); --line-strong:rgba(2,32,71,.14);
+      --ink:#191f28; --ink-2:#4e5968; --ink-3:#6b7684; --ink-4:#9aa4b0;
+      --green:#15803d; --green-weak:rgba(22,163,74,.11); --orange:#c2410c;
+      --r-lg:18px; --r-md:12px; --r-sm:8px;
+      --sh1:0 1px 2px rgba(15,23,42,.04);
+      --sh2:0 6px 20px -8px rgba(15,23,42,.16), 0 1px 3px rgba(15,23,42,.05);
+      --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
+      --mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+      color-scheme:light;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#15171c; --surface:#1f2229; --surface-2:#282c34; --surface-3:#333842;
+        --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.14);
+        --ink:#f4f6f9; --ink-2:#ccd1d9; --ink-3:#9aa1ad; --ink-4:#697180;
+        --accent-weak: color-mix(in srgb, {{ color }} 22%, #1f2229);
+        --sh1:none; --sh2:0 8px 24px -10px rgba(0,0,0,.6);
+        color-scheme:dark;
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:var(--sans); background:var(--bg); color:var(--ink); font-size:16px; line-height:1.5;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+      padding:30px 16px calc(40px + env(safe-area-inset-bottom,0));}
+    .wrap{max-width:720px; margin:0 auto;}
+
+    /* 페이지 머리 */
+    .head{padding:4px 4px 18px;}
+    .head h1{margin:0; font-size:26px; font-weight:700; letter-spacing:-.02em;}
+    .head p{margin:5px 0 0; font-size:14px; color:var(--ink-3); letter-spacing:-.01em;}
+
+    /* 카드 공통 */
+    .card{background:var(--surface); border-radius:var(--r-lg); box-shadow:var(--sh1); margin-bottom:16px;}
+    .card.pad{padding:18px;}
+
+    /* 상태 스트립 (저장소 · Pod/Host · 방문) — 색아이콘 없이 */
+    .stats{display:flex; margin-bottom:16px;}
+    .stat{flex:1; padding:15px 18px; position:relative;}
+    .stat + .stat::before{content:''; position:absolute; left:0; top:12px; bottom:12px; width:1px; background:var(--line);}
+    .stat .k{font-size:12.5px; color:var(--ink-3); font-weight:500; display:flex; align-items:center; gap:6px;}
+    .stat .v{margin-top:4px; font-size:17px; font-weight:700; color:var(--ink); letter-spacing:-.01em;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    .stat .v.mono{font-family:var(--mono); font-size:14.5px; font-weight:600;}
+    .stat .v .u{font-size:13px; font-weight:500; color:var(--ink-3); margin-left:2px;}
+    .dot{width:7px; height:7px; border-radius:50%; background:var(--green); flex:none;}
+    .dot.mem{background:var(--orange);}
+
+    /* 라벨 */
+    .lab{font-size:13.5px; font-weight:600; color:var(--ink-3); margin:0 2px 10px; letter-spacing:-.01em;}
+
+    /* 입력 — 인풋·버튼 폭/높이/둥글기 전부 통일 (full width, 50px, r-md) */
+    form{display:flex; flex-direction:column; gap:10px;}
+    .input,.textarea,.btn{width:100%; font-family:var(--sans); border-radius:var(--r-md);}
+    .input,.textarea{font-size:16px; color:var(--ink); background:var(--surface-2);
+      border:1px solid transparent; padding:13px 14px; outline:none;
+      transition:border-color .12s, background .12s, box-shadow .12s;}
+    .input{height:50px;}
+    .input::placeholder,.textarea::placeholder{color:var(--ink-4);}
+    .input:focus,.textarea:focus{border-color:var(--accent); background:var(--surface); box-shadow:0 0 0 4px var(--accent-weak);}
+    .textarea{resize:none; min-height:104px; line-height:1.55;}
+    .btn{height:50px; display:flex; align-items:center; justify-content:center; border:0;
+      background:var(--accent); color:var(--accent-on); font-size:16px; font-weight:600; cursor:pointer;
+      transition:background .12s, transform .08s;}
+    .btn:hover{background:var(--accent-ink);}
+    .btn:active{transform:scale(.99);}
+    .hint{font-size:12.5px; color:var(--ink-4); text-align:center; margin-top:2px;}
+
+    /* 방명록 목록 */
+    .grp-h{display:flex; align-items:baseline; gap:7px; padding:2px 4px 10px;}
+    .grp-h h2{margin:0; font-size:18px; font-weight:700; letter-spacing:-.02em;}
+    .grp-h .n{font-size:18px; font-weight:500; color:var(--ink-4); letter-spacing:-.02em;}
+    .list{padding:4px 2px;}
+    .entry{display:flex; gap:12px; padding:14px 6px; position:relative;}
+    .entry + .entry::before{content:''; position:absolute; left:58px; right:6px; top:0; height:1px; background:var(--line);}
+    /* 동그란 프로필 아이콘(이름 앞자리) + 이름 + 시간 */
+    .ava{width:40px; height:40px; flex:none; border-radius:50%; display:grid; place-items:center;
+      color:var(--ink-3); background:var(--surface-3);}
+    .ava svg{width:21px; height:21px;}
+    .body{min-width:0; flex:1;}
+    .l1{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;}
+    .who{font-size:15px; font-weight:600; color:var(--ink);}
+    .when{font-size:13px; font-weight:400; color:var(--ink-4);}
+    .msg{margin-top:3px; font-size:15px; color:var(--ink-2); line-height:1.5; word-break:break-word;}
+    .empty{text-align:center; color:var(--ink-4); padding:30px 0 26px; font-size:14.5px;}
+    .empty svg{display:block; margin:0 auto 8px; opacity:.6;}
+
+    /* 푸터 */
+    .foot{display:flex; align-items:center; justify-content:center; gap:7px; flex-wrap:wrap;
+      margin-top:20px; font-size:12.5px; color:var(--ink-4);}
+    .foot .t{font-weight:600; color:var(--ink-3);}
+
+    @media(max-width:520px){ .input{max-width:none;} .stat{padding:13px;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="head">
+      <h1>{{ title }}</h1>
+      <p>DevOps 실습 · 컨테이너가 바뀌어도 이어지는 방명록</p>
+    </div>
+
+    <!-- 상태: 이 응답을 누가 처리했는지 (로드밸런싱 · 자가치유의 증거) -->
+    <div class="card stats">
+      <div class="stat">
+        <div class="k"><span class="dot {{ 'mem' if storage == 'Memory' else '' }}"></span>저장소</div>
+        <div class="v">{{ storage }}</div>
+      </div>
+      <div class="stat">
+        <div class="k">응답한 Pod/Host</div>
+        <div class="v mono">{{ hostname }}</div>
+      </div>
+      <div class="stat">
+        <div class="k">방문</div>
+        <div class="v">{{ visits }}<span class="u">회</span></div>
+      </div>
+    </div>
+
+    <div class="card pad">
+      <div class="lab">한마디 남기기</div>
+      <form action="/add" method="post">
+        <input class="input" name="name" placeholder="이름 (비우면 익명)" maxlength="20" autocomplete="off">
+        <textarea class="textarea" name="message" placeholder="방명록에 남길 메시지를 적어주세요" maxlength="200"></textarea>
+        <div class="send">
+          <span class="hint">최대 200자 · 최근 50개까지 보관</span>
+          <button class="btn" type="submit">남기기</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="grp-h"><h2>방명록</h2><span class="n">{{ entries|length }}</span></div>
+    <div class="card">
+      <div class="list">
+        {% if entries %}
+          {% for e in entries %}
+            <div class="entry">
+              <div class="ava">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div class="body">
+                <div class="l1">
+                  <span class="who">{{ e.name }}</span>
+                  <span class="when">{{ e.time }}</span>
+                </div>
+                <div class="msg">{{ e.message }}</div>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="empty">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            아직 방명록이 비어 있어요. 첫 글을 남겨보세요.
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>Powered by</span>
+      <span class="t">Flask</span>·<span class="t">Redis</span>·<span class="t">Docker</span>·<span class="t">Kubernetes</span>
+    </div>
+
+  </div>
+</body>
+</html>

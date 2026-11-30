@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: guestbook
+  annotations:
+    # redis / ConfigMap / Secret(wave 0) 이 준비된 뒤 적용 (wave 1)
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: guestbook
+  template:
+    metadata:
+      labels:
+        app: guestbook
+    spec:
+      containers:
+        - name: guestbook
+          image: ghcr.io/bin5537/guestbook:latest
+          imagePullPolicy: IfNotPresent   # 노드에 이미 올라온 이미지가 있으면 그대로 사용
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - configMapRef:
+                name: guestbook-config      # 일반 설정(제목·색·Redis 주소)
+            - secretRef:
+                name: guestbook-secret      # 비밀번호
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "100m"
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
+          livenessProbe:                    # "살아있니?" — 실패하면 컨테이너 재시작
+            httpGet:
+              path: /healthz
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:                   # "요청 받을 준비 됐니?" — 실패하면 트래픽 차단
+            httpGet:
+              path: /readyz
+              port: 5000
+            initialDelaySeconds: 3
+            periodSeconds: 5
