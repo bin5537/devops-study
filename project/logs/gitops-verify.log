@@ -1,0 +1,396 @@
+Current runner version: '2.338.2'
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {7182c9ca-73c4-4124-9a18-a07d06daa965}
+Region: northcentralus
+Cloud: Azure
+Ubuntu
+26.04.1
+LTS
+Image: ubuntu-26.04
+Version: 20261122.9.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Contents: read
+Metadata: read
+Packages: read
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Complete job name: gitops
+with:
+  repository: bin5537/devops-study
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+Syncing repository: bin5537/devops-study
+Working directory is '/home/runner/work/devops-study/devops-study'
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/c4567099-8fb8-4afd-b4bd-b75632e9ab16' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/devops-study/devops-study
+Deleting the contents of '/home/runner/work/devops-study/devops-study'
+[command]/usr/bin/git init /home/runner/work/devops-study/devops-study
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/devops-study/devops-study/.git/
+[command]/usr/bin/git remote add origin https://github.com/bin5537/devops-study
+[command]/usr/bin/git config --local gc.auto 0
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a429f3e4100fb9459d4422a1fe01961b6eca891d:refs/remotes/origin/feature/project-cicd
+From https://github.com/bin5537/devops-study
+ * [new ref]         a429f3e4100fb9459d4422a1fe01961b6eca891d -> origin/feature/project-cicd
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+[command]/usr/bin/git checkout --progress --force -B feature/project-cicd refs/remotes/origin/feature/project-cicd
+Switched to a new branch 'feature/project-cicd'
+branch 'feature/project-cicd' set up to track 'origin/feature/project-cicd'.
+[command]/usr/bin/git log -1 --format=%H
+a429f3e4100fb9459d4422a1fe01961b6eca891d
+^[[36;1mdocker build -t ghcr.io/bin5537/guestbook:latest project/guestbook^[[0m
+^[[36;1mKIND_VERSION=v0.24.0^[[0m
+^[[36;1mcurl -sSLo ./kind https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64^[[0m
+^[[36;1mchmod +x ./kind && sudo mv ./kind /usr/local/bin/kind^[[0m
+^[[36;1mkind create cluster --name ci --wait 120s^[[0m
+^[[36;1mkind load docker-image ghcr.io/bin5537/guestbook:latest --name ci^[[0m
+shell: /usr/bin/bash -e {0}
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 534B done
+#1 DONE 0.0s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 120B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 15.04kB done
+#5 DONE 0.0s
+
+#6 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#6 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.0s done
+#6 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.1s done
+#6 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.3s
+#6 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 22.02MB / 29.84MB 0.2s
+#6 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.3s done
+#6 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.3s done
+#6 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#6 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.5s done
+#6 DONE 0.9s
+
+#6 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.1s done
+#6 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+#6 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.3s done
+#6 DONE 1.2s
+
+#6 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 done
+#6 DONE 1.2s
+
+#7 [2/6] WORKDIR /app
+#7 DONE 2.0s
+
+#8 [3/6] COPY requirements.txt .
+#8 DONE 0.0s
+
+#9 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#9 1.145 Collecting Flask==3.0.3 (from -r requirements.txt (line 1))
+#9 1.161   Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+#9 1.181 Collecting redis==5.0.7 (from -r requirements.txt (line 2))
+#9 1.183   Downloading redis-5.0.7-py3-none-any.whl.metadata (9.3 kB)
+#9 1.198 Collecting Werkzeug>=3.0.0 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 1.201   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#9 1.210 Collecting Jinja2>=3.1.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 1.213   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 1.219 Collecting itsdangerous>=2.1.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 1.221   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#9 1.232 Collecting click>=8.1.3 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 1.235   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 1.241 Collecting blinker>=1.6.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+#9 1.243   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#9 1.279 Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->Flask==3.0.3->-r requirements.txt (line 1))
+#9 1.282   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#9 1.288 Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+#9 1.292 Downloading redis-5.0.7-py3-none-any.whl (252 kB)
+#9 1.296 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#9 1.299 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 1.302 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#9 1.305 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 1.307 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#9 1.310 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#9 1.325 Installing collected packages: redis, MarkupSafe, itsdangerous, click, blinker, Werkzeug, Jinja2, Flask
+#9 1.739 Successfully installed Flask-3.0.3 Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 itsdangerous-2.2.0 redis-5.0.7
+#9 1.739 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 1.783 
+#9 1.783 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#9 1.783 [notice] To update, run: pip install --upgrade pip
+#9 DONE 1.9s
+
+#10 [5/6] COPY . .
+#10 DONE 0.0s
+
+#11 [6/6] RUN useradd -m appuser
+#11 DONE 0.1s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.6s done
+#12 exporting manifest sha256:e44ae1073bb5a6cdd59b4e90423d796b5e774bcbbd521f7cb59da83c86525444 done
+#12 exporting config sha256:7a022c8e553669e9b5aaff1b87c7f42498a02db68403a9efb4d6671c33d24197 done
+#12 exporting attestation manifest sha256:18eb53ce96b4cc756ab65bafa737d7a8d6c41e9aa5b2a7bac1530ccbb68c00bc done
+#12 exporting manifest list sha256:83f77d5857c3426c8619e934492ac622e33145de53ec288b26beb4a008084b09 done
+#12 naming to ghcr.io/bin5537/guestbook:latest done
+#12 unpacking to ghcr.io/bin5537/guestbook:latest
+#12 unpacking to ghcr.io/bin5537/guestbook:latest 0.2s done
+#12 DONE 0.8s
+Creating cluster "ci" ...
+ • Ensuring node image (kindest/node:v1.31.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.31.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 2m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m0s for control-plane = Ready ⏳
+ • Ready after 18s 💚
+Set kubectl context to "kind-ci"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-ci
+
+Thanks for using kind! 😊
+Image: "ghcr.io/bin5537/guestbook:latest" with ID "sha256:83f77d5857c3426c8619e934492ac622e33145de53ec288b26beb4a008084b09" not yet present on node "ci-control-plane", loading...
+^[[36;1mkubectl create namespace argocd^[[0m
+^[[36;1mkubectl apply -n argocd --server-side --force-conflicts \^[[0m
+^[[36;1m  -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml^[[0m
+^[[36;1mecho "--- ArgoCD Pod 들이 전부 Ready 될 때까지 대기 (1~3분) ---"^[[0m
+^[[36;1mkubectl wait --for=condition=Ready pods --all -n argocd --timeout=360s^[[0m
+^[[36;1mkubectl get pods -n argocd^[[0m
+shell: /usr/bin/bash -e {0}
+namespace/argocd created
+customresourcedefinition.apiextensions.k8s.io/applications.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/applicationsets.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/appprojects.argoproj.io serverside-applied
+serviceaccount/argocd-application-controller serverside-applied
+serviceaccount/argocd-applicationset-controller serverside-applied
+serviceaccount/argocd-dex-server serverside-applied
+serviceaccount/argocd-notifications-controller serverside-applied
+serviceaccount/argocd-redis serverside-applied
+serviceaccount/argocd-repo-server serverside-applied
+serviceaccount/argocd-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+role.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+role.rbac.authorization.k8s.io/argocd-redis serverside-applied
+role.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrole.rbac.authorization.k8s.io/argocd-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-redis serverside-applied
+rolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+configmap/argocd-cm serverside-applied
+configmap/argocd-cmd-params-cm serverside-applied
+configmap/argocd-gpg-keys-cm serverside-applied
+configmap/argocd-notifications-cm serverside-applied
+configmap/argocd-rbac-cm serverside-applied
+configmap/argocd-ssh-known-hosts-cm serverside-applied
+configmap/argocd-tls-certs-cm serverside-applied
+secret/argocd-notifications-secret serverside-applied
+secret/argocd-secret serverside-applied
+service/argocd-application-controller serverside-applied
+service/argocd-applicationset-controller serverside-applied
+service/argocd-dex-server serverside-applied
+service/argocd-metrics serverside-applied
+service/argocd-notifications-controller-metrics serverside-applied
+service/argocd-redis serverside-applied
+service/argocd-repo-server serverside-applied
+service/argocd-server serverside-applied
+service/argocd-server-metrics serverside-applied
+deployment.apps/argocd-applicationset-controller serverside-applied
+deployment.apps/argocd-dex-server serverside-applied
+deployment.apps/argocd-notifications-controller serverside-applied
+deployment.apps/argocd-redis serverside-applied
+deployment.apps/argocd-repo-server serverside-applied
+deployment.apps/argocd-server serverside-applied
+statefulset.apps/argocd-application-controller serverside-applied
+networkpolicy.networking.k8s.io/argocd-application-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-applicationset-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-dex-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-notifications-controller-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-redis-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-repo-server-network-policy serverside-applied
+networkpolicy.networking.k8s.io/argocd-server-network-policy serverside-applied
+--- ArgoCD Pod 들이 전부 Ready 될 때까지 대기 (1~3분) ---
+pod/argocd-application-controller-0 condition met
+pod/argocd-applicationset-controller-cc766c6f8-hqz87 condition met
+pod/argocd-dex-server-76cbf4d7d4-xb66r condition met
+pod/argocd-notifications-controller-68456cffb9-w8ghf condition met
+pod/argocd-redis-77f54bd8f4-5d6zs condition met
+pod/argocd-repo-server-7dd8c788b5-8r627 condition met
+pod/argocd-server-76fb459d5b-8jnzh condition met
+NAME                                               READY   STATUS    RESTARTS   AGE
+argocd-application-controller-0                    1/1     Running   0          31s
+argocd-applicationset-controller-cc766c6f8-hqz87   1/1     Running   0          31s
+argocd-dex-server-76cbf4d7d4-xb66r                 1/1     Running   0          31s
+argocd-notifications-controller-68456cffb9-w8ghf   1/1     Running   0          31s
+argocd-redis-77f54bd8f4-5d6zs                      1/1     Running   0          31s
+argocd-repo-server-7dd8c788b5-8r627                1/1     Running   0          31s
+argocd-server-76fb459d5b-8jnzh                     1/1     Running   0          31s
+^[[36;1mkubectl -n argocd create secret generic repo-devops-study \^[[0m
+^[[36;1m  --from-literal=type=git \^[[0m
+^[[36;1m  --from-literal=url=https://github.com/bin5537/devops-study.git \^[[0m
+^[[36;1m  --from-literal=username=bin5537 \^[[0m
+^[[36;1m  --from-literal=***^[[0m
+^[[36;1mkubectl -n argocd label secret repo-devops-study argocd.argoproj.io/secret-type=repository^[[0m
+shell: /usr/bin/bash -e {0}
+secret/repo-devops-study created
+secret/repo-devops-study labeled
+^[[36;1m# 최종 파일의 targetRevision 은 main — 이 검증 런에서는 현재 브랜치를 보도록만 치환^[[0m
+^[[36;1msed "s#targetRevision: main#targetRevision: feature/project-cicd#" \^[[0m
+^[[36;1m  project/argocd-application.yaml | kubectl apply -f -^[[0m
+^[[36;1mecho "--- 동기화(Synced) + 상태(Healthy) 될 때까지 관찰 ---"^[[0m
+^[[36;1mfor i in $(seq 1 60); do^[[0m
+^[[36;1m  SYNC=$(kubectl get app guestbook -n argocd -o jsonpath='{.status.sync.status}' 2>/dev/null || true)^[[0m
+^[[36;1m  HEALTH=$(kubectl get app guestbook -n argocd -o jsonpath='{.status.health.status}' 2>/dev/null || true)^[[0m
+^[[36;1m  echo "t=$((i*5))s  sync=${SYNC:-?}  health=${HEALTH:-?}"^[[0m
+^[[36;1m  if [ "$SYNC" = "Synced" ] && [ "$HEALTH" = "Healthy" ]; then break; fi^[[0m
+^[[36;1m  kubectl annotate app guestbook -n argocd argocd.argoproj.io/refresh=normal --overwrite >/dev/null 2>&1 || true^[[0m
+^[[36;1m  sleep 5^[[0m
+^[[36;1mdone^[[0m
+^[[36;1mecho "=== Application 상태 ==="^[[0m
+^[[36;1mkubectl get application -n argocd^[[0m
+^[[36;1mecho "=== ArgoCD 가 Git 만 보고 직접 만든 리소스들 ==="^[[0m
+^[[36;1mkubectl get deploy,svc,cm,secret,pods^[[0m
+shell: /usr/bin/bash -e {0}
+application.argoproj.io/guestbook created
+--- 동기화(Synced) + 상태(Healthy) 될 때까지 관찰 ---
+t=5s  sync=?  health=?
+t=10s  sync=Synced  health=Progressing
+t=15s  sync=Synced  health=Healthy
+=== Application 상태 ===
+NAME        SYNC STATUS   HEALTH STATUS
+guestbook   Synced        Healthy
+=== ArgoCD 가 Git 만 보고 직접 만든 리소스들 ===
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/guestbook   2/2     2            2           7s
+deployment.apps/redis       1/1     1            1           10s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/guestbook    ClusterIP   10.96.19.175    <none>        80/TCP     7s
+service/kubernetes   ClusterIP   10.96.0.1       <none>        443/TCP    80s
+service/redis        ClusterIP   10.96.236.228   <none>        6379/TCP   10s
+
+NAME                         DATA   AGE
+configmap/guestbook-config   4      10s
+configmap/kube-root-ca.crt   1      72s
+
+NAME                      TYPE     DATA   AGE
+secret/guestbook-secret   Opaque   1      10s
+
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/guestbook-69bc97665f-bmq5f   1/1     Running   0          7s
+pod/guestbook-69bc97665f-pqq4f   1/1     Running   0          7s
+pod/redis-b7c6f95bf-dbj4m        1/1     Running   0          10s
+^[[36;1mecho "=== 지금 replicas (Git 선언값 = 2) ==="^[[0m
+^[[36;1mkubectl get deploy guestbook -o jsonpath='{.spec.replicas}'; echo^[[0m
+^[[36;1mecho ">>> 손으로 5개로 스케일 (드리프트 유발)"^[[0m
+^[[36;1mkubectl scale deployment guestbook --replicas=5^[[0m
+^[[36;1mkubectl get pods -l app=guestbook --no-headers | wc -l | xargs echo "직후 Pod 개수:"^[[0m
+^[[36;1mecho ">>> ArgoCD 에 즉시 재점검 요청"^[[0m
+^[[36;1mkubectl annotate app guestbook -n argocd argocd.argoproj.io/refresh=hard --overwrite^[[0m
+^[[36;1mfor i in $(seq 1 40); do^[[0m
+^[[36;1m  N=$(kubectl get deploy guestbook -o jsonpath='{.spec.replicas}')^[[0m
+^[[36;1m  echo "t=$((i*3))s  spec.replicas=$N"^[[0m
+^[[36;1m  if [ "$N" = "2" ]; then echo ">>> ArgoCD selfHeal 이 Git 값(2)으로 되돌림"; break; fi^[[0m
+^[[36;1m  sleep 3^[[0m
+^[[36;1mdone^[[0m
+^[[36;1mkubectl get pods -l app=guestbook^[[0m
+^[[36;1mkubectl get application -n argocd^[[0m
+shell: /usr/bin/bash -e {0}
+=== 지금 replicas (Git 선언값 = 2) ===
+2
+>>> 손으로 5개로 스케일 (드리프트 유발)
+deployment.apps/guestbook scaled
+직후 Pod 개수: 5
+>>> ArgoCD 에 즉시 재점검 요청
+application.argoproj.io/guestbook annotated
+t=3s  spec.replicas=5
+t=6s  spec.replicas=2
+>>> ArgoCD selfHeal 이 Git 값(2)으로 되돌림
+NAME                         READY   STATUS    RESTARTS   AGE
+guestbook-69bc97665f-bmq5f   1/1     Running   0          11s
+guestbook-69bc97665f-pqq4f   1/1     Running   0          11s
+NAME        SYNC STATUS   HEALTH STATUS
+guestbook   Synced        Healthy
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/7b83568d-f84b-4f4f-9931-9e6b12d66512' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/devops-study/devops-study
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
